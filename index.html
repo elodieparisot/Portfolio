@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elodie Parisot · Game developer (Unity, C#)</title>
+<meta name="description" content="Gameplay developer on Angry Birds Rush and B.E.A.S.T. at Oh Bibi. Unity, C#, mobile games. Portfolio, drawings and book.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="canonical" href="https://elodieparisot.fr/">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elodie Parisot">
+<meta property="og:title" content="Elodie Parisot · Game developer (Unity, C#)">
+<meta property="og:description" content="Gameplay developer on Angry Birds Rush and B.E.A.S.T. at Oh Bibi. Unity, C#, mobile games. Portfolio, drawings and book.">
+<meta property="og:url" content="https://elodieparisot.fr/">
+<meta property="og:image" content="https://elodieparisot.fr/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Elodie Parisot","jobTitle":"Game developer","worksFor":{"@type":"Organization","name":"Oh Bibi"},"url":"https://elodieparisot.fr/","sameAs":["https://www.youtube.com/@EloDraw","https://www.instagram.com/elodrawyt/","https://x.com/elodrawyt"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Idée : en-tête et héros noirs avec photo N&B comme le site actuel, puis sections claires en cartes façon Hadrien, un seul accent corail */
+  --black:#0B0B0D; --bg:#F5F4F2; --paper:#FFFFFF; --ink:#16151A; --muted:#6A6872; --line:#E3E1DC; --accent:#E2455F;
+  --f-display:'Instrument Serif',Georgia,serif;
+  --f-body:'Hanken Grotesk',system-ui,sans-serif;
+  --r:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h1{font-size:clamp(3rem,6vw,5.2rem)}
+h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
+h3{font:600 1.15rem/1.3 var(--f-body)}
+em{font-style:italic;color:var(--accent)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.lead{max-width:60ch;font-size:1.12rem;color:var(--muted);margin-top:16px}
+.btn{display:inline-block;font:600 .95rem var(--f-body);text-decoration:none;border-radius:999px;padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:8px 18px;font-size:.88rem}
+.chip{display:inline-block;font:500 .82rem var(--f-body);color:var(--muted);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 12px}
+.label{font-size:.85rem;font-weight:600;color:var(--muted)}
+.sub{font:400 1.8rem/1.1 var(--f-display);margin:64px 0 24px}
+
+/* Navigation noire */
+nav{position:sticky;top:0;z-index:20;background:var(--black);color:#fff;border-bottom:1px solid #222;padding-bottom:18px}
+.nav-in{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px 24px;max-width:1080px;margin:0 auto}
+.brand{margin-right:auto;text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font:400 1.6rem var(--f-display)}
+.brand span{font-size:.85rem;color:#9C9AA4}
+.links{display:flex;gap:6px 26px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;color:#B9B7C0;transition:color .15s}
+.links a:hover{color:#fff}
+.lang{display:flex;gap:2px;border:1px solid #34323B;border-radius:999px;padding:2px}
+.lang button{font:600 .78rem var(--f-body);border:0;background:transparent;color:#B9B7C0;padding:4px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--black)}
+nav :focus-visible{outline-color:#fff}
+
+/* Héros noir avec photo N&B */
+.hero{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:60%}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 48%);mask-image:linear-gradient(to right,transparent 0,#000 48%)}
+.hero-in{position:relative;max-width:1080px;margin:0 auto;padding:120px 24px 128px}
+.hero-copy{max-width:520px}
+.eyebrow{font-weight:600;font-size:.9rem;color:var(--accent);margin-bottom:20px}
+.hero .lead{color:#C9C7D0;margin-top:26px;font-size:1.18rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .btn{background:#fff;color:var(--black);border-color:#fff}
+.hero .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero .btn.alt{background:transparent;color:#fff;border-color:#6A6872}
+.hero .btn.alt:hover{border-color:#fff;background:#fff;color:var(--black)}
+.hero :focus-visible{outline-color:#fff}
+
+/* Chiffres clés */
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 24px 30px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{display:block;font:400 2.2rem/1.1 var(--f-display)}
+.fact span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted)}
+
+/* Projets */
+.featured{display:grid;grid-template-columns:1.1fr .9fr;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.featured .visual{min-height:320px;background:#0B0B0D}
+.featured .visual img{width:100%;height:100%;object-fit:cover}
+.featured .body{padding:40px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.s2{grid-column:span 2} .s3{grid-column:span 3}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cbody{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cbody .tags{margin-top:auto;padding-top:8px}
+.cbody .btn{align-self:flex-start}
+.media{background:#fff;border-bottom:1px solid var(--line)}
+.media img.cover{width:100%;height:auto}
+
+
+.card,.featured{position:relative;transition:border-color .15s,box-shadow .15s}
+.card:hover,.featured:hover{border-color:#B9B6AE;box-shadow:0 8px 28px rgba(22,21,26,.08)}
+.more{align-self:flex-start;margin-top:8px;padding:0;border:0;background:none;font:600 .92rem var(--f-body);color:var(--ink);cursor:pointer}
+.more::after{content:"";position:absolute;inset:0}
+.more span{color:var(--accent);margin-left:4px}
+.more:focus-visible{outline:none}
+.card:has(.more:focus-visible),.featured:has(.more:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.cbody .btn{position:relative;z-index:2}
+.media.poster{position:relative}
+.media.poster img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.media img.cover{width:100%;height:auto}
+.play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(11,11,13,.72)}
+.play::after{content:"";position:absolute;left:18px;top:13px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+/* Fiche projet */
+.pm{position:fixed;inset:0;z-index:55;background:rgba(11,11,13,.72);overflow-y:auto;padding:4vh 16px}
+.pm[hidden]{display:none}
+.pm-sheet{position:relative;max-width:820px;margin:0 auto;background:var(--paper);border-radius:24px;padding:48px 44px 52px}
+.pm-x{position:sticky;top:0;float:right;margin:-28px -24px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:400 1.6rem/1 var(--f-body);cursor:pointer;z-index:3}
+.pm-x:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pm h2{font-size:clamp(2.2rem,5vw,3.2rem);margin-top:6px}
+.pm .tags{margin:16px 0 28px}
+.pm h3.pmh{font:400 1.7rem/1.15 var(--f-display);margin:36px 0 10px}
+.pm p{margin-top:12px;color:#3A3942}
+.pm ul{margin:12px 0 0;padding-left:1.2em;color:#3A3942}
+.pm li{margin-top:6px}
+.pm .pmlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pm .pmimgs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:22px}
+.pm .pmimgs figure{margin:0;flex:1 1 220px;min-width:0}
+.pm .pmimgs img{width:100%;height:auto;aspect-ratio:auto;border-radius:12px;border:1px solid var(--line);max-height:560px;object-fit:contain;background:#fff}
+.pm .pmimgs.phones figure{flex:0 1 240px}
+.pm .pmimgs.phones3 figure{flex:0 1 calc((100% - 28px)/3)}
+.pm video.portrait{width:auto;max-width:100%;height:min(70vh,560px);aspect-ratio:540/1166}
+.pm video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;margin-top:6px}
+.pm .vnote{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+/* Dessins : bande noire */
+.band-dark{background:var(--black);color:#fff}
+.band-dark .lead{color:#B9B7C0}
+.band-dark :focus-visible{outline-color:#fff}
+.masonry{column-count:4;column-gap:14px;margin-top:28px}
+.art{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#18171C;cursor:zoom-in;break-inside:avoid}
+.art[hidden]{display:none}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.art:hover img{transform:scale(1.03)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,10,.95);display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.lb img{max-width:min(88vw,1100px);max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:8px;border:0;aspect-ratio:auto}
+.lb figcaption{color:#D8D6DE;font-size:.95rem;text-align:center}
+.lb button{font:400 1.8rem/1 var(--f-body);width:48px;height:48px;border-radius:50%;border:1px solid #4A4852;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;flex:none}
+.lb button:hover{background:#fff;color:var(--black)}
+.lb .lb-x{position:absolute;top:16px;right:16px}
+.row-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.band-dark .btn{background:#fff;color:var(--black);border-color:#fff}
+.band-dark .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.band-dark .btn.alt{background:transparent;color:#fff;border-color:#6A6872}
+.band-dark .btn.alt:hover{background:#fff;color:var(--black);border-color:#fff}
+.band-dark .row-links .btn{cursor:pointer}
+
+/* Communauté */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.stat{padding-right:24px}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font:400 clamp(2.8rem,5vw,4rem)/1 var(--f-display)}
+.stat span{display:block;margin-top:10px;font-size:.92rem;color:var(--muted)}
+.small{font-size:.92rem;color:var(--muted);margin-top:36px}
+
+/* Piano */
+.band{background:var(--paper);border-block:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+/* À propos */
+.about-grid{display:block}.about-grid>div{max-width:820px}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:24px;border:1px solid var(--line)}
+.portrait figcaption{margin-top:10px}
+.about-grid p+p{margin-top:12px}
+.skills{display:grid;gap:14px}
+.skills div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.skills h3{font-size:.9rem;color:var(--muted);font-weight:600}
+.wrapchips{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Ajouts */
+.quote{margin:28px 0 0;padding-left:20px;border-left:2px solid var(--accent);max-width:640px}
+.quote p{font:400 1.5rem/1.3 var(--f-display);margin:0}
+.quote cite{display:block;margin-top:8px;font:.9rem var(--f-body);font-style:normal;color:#9A98A3}
+.quote.lt cite{color:var(--muted)}
+.llist{list-style:none;margin:0;padding:0}
+.llist li{padding:14px 0;border-top:1px solid var(--line)}
+.llist li:last-child{border-bottom:1px solid var(--line)}
+.llist b{display:block;font-weight:600}
+.llist a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:4px}
+.llist span{display:block;color:var(--muted);font-size:.95rem}
+
+.book-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center}
+.book-cover{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.bk-meta{margin-top:24px}
+.book-grid p.muted{color:var(--muted);margin:14px 0 0;font-size:1rem;line-height:1.6}
+.spreads{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+.spreads.inside{margin-top:32px}.spreads.inside img{aspect-ratio:1200/776}
+.spreads img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+@media(max-width:760px){.book-grid{grid-template-columns:1fr;gap:28px}.book-cover{max-width:320px}.spreads{grid-template-columns:1fr}}
+
+.shots.four{grid-template-columns:repeat(4,1fr)}.shots.four img{aspect-ratio:3/4;object-fit:cover;height:auto}
+@media(max-width:760px){.shots.four{grid-template-columns:repeat(2,1fr)}}
+
+.chip.main{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Contact */
+.contact{background:var(--black);color:#fff;padding:96px 0 40px}
+.contact .lead{color:#B9B7C0}
+.mail{display:inline-block;margin-top:28px;font:400 clamp(1.8rem,5vw,3.6rem)/1.1 var(--f-display);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.contact .btn{background:transparent;color:#fff;border-color:#4A4852}
+.contact .btn:hover{background:#fff;color:var(--black);border-color:#fff}
+.contact :focus-visible{outline-color:#fff}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid #26252C;font-size:.88rem;color:#8C8A94}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .hero-photo{position:relative;width:100%;height:340px}
+  .hero-photo img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+  .hero-in{padding:0 24px 72px;margin-top:-40px}
+  .featured,.about-grid{grid-template-columns:1fr}
+  .featured .visual{min-height:200px}
+  .facts .wrap,.stats{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3),.stat:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+  .grid3{grid-template-columns:1fr}
+  .grid6{grid-template-columns:1fr} .s2,.s3{grid-column:auto}
+  .masonry{column-count:3}
+  .portrait{max-width:380px}
+}
+@media (max-width:560px){
+  .masonry{column-count:2;column-gap:10px} .art{margin-bottom:10px}
+  .lb{padding:8px} .lb-n{position:absolute;bottom:16px} .lb-prev{left:16px} .lb-next{right:16px}
+  .skills div{grid-template-columns:1fr;gap:4px}
+  .shots{grid-template-columns:1fr}
+  .featured .body{padding:28px}
+  .pm{padding:0} .pm-sheet{border-radius:0;padding:56px 20px 40px;min-height:100%} .pm-x{margin:-40px -8px 0 0}
+  .llist{order:3;width:100%;gap:6px 18px}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.mini ul{list-style:none;margin:.2rem 0 0;padding:0}.mini li{position:relative;padding-left:1rem;margin:.18rem 0;font-size:.92rem}.mini li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.xps{margin-top:32px}.xp{padding:22px 0;border-top:1px solid var(--line)}.xp:last-child{border-bottom:1px solid var(--line)}
+.xp h4{font:600 1.2rem/1.2 var(--f-body);margin:0 0 8px}
+.xs{border-left:2px solid var(--line);margin-left:3px}.xr{position:relative;margin-top:14px}.xs .xr{padding-left:20px}.xs .xr::before{content:'';position:absolute;left:-6px;top:.42em;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.xr.one{margin-top:0}.xr .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}.xr .top b{font-weight:600}
+.pill{background:#f0f0f2;border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.xr p{margin:4px 0 0;color:var(--muted);font-size:.95rem}.xr p strong{color:var(--ink);font-weight:600}
+.pmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin:20px 0 6px;padding:16px 0;border-block:1px solid var(--line)}.pmeta span{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.pmeta b{font-weight:600;font-size:.95rem}
+.xp{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:start}.xl{display:flex;align-items:center;height:56px}.xl img{max-width:100%;max-height:100%;object-fit:contain}
+.xp h4 a{color:inherit}.xp h4 i{font-style:normal;color:var(--muted);font-size:.8em}.xp h4 a:hover i{color:var(--accent)}
+@media(max-width:640px){.xp{grid-template-columns:1fr;gap:10px}.xl{height:44px}.xl:empty{display:none}}
+[hidden]{display:none!important}
+.beyond{padding:88px 0 56px}.beyond .row-links{margin-top:24px}
+.stats.three{grid-template-columns:repeat(3,1fr);gap:0}.stats.three .stat{color:inherit;text-decoration:none}
+.stat em{color:var(--ink);display:block;margin-top:12px;font:600 1.05rem/1.2 var(--f-body);font-style:normal;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}.stat em i{font-style:normal;color:var(--muted);font-size:.8em}.stat:hover em i{color:var(--accent)}
+@media(max-width:860px){.stats.three{grid-template-columns:1fr}.stats.three .stat,.stats.three .stat+.stat{padding:22px 0;border-left:0;border-top:1px solid var(--line);margin:0}.stats.three .stat:first-child{border-top:0;padding-top:0}}
+.fact{text-align:center;padding-right:24px}.fact b{font-size:clamp(2.6rem,4.6vw,3.6rem)}.fact span{max-width:230px;margin:8px auto 0}
+.fact b.stk{font-size:clamp(1.9rem,3.2vw,2.5rem);padding-top:.35em}
+.mini strong{color:var(--ink);font-weight:600}
+.facts .wrap{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.facts .wrap{grid-template-columns:repeat(2,1fr)}.fact:nth-child(5){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+/* Runner de progression et persos qui dépassent */
+#work,#about,#community{position:relative}
+.rt{position:absolute;left:0;right:0;bottom:6px;height:2px;background:rgba(255,255,255,.14);pointer-events:none}
+.rt-fill{position:absolute;left:0;bottom:-3px;height:8px;width:0;background:var(--rc,#E2455F);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Cpath d='M0 4Q5.5 1 11 4T22 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Cpath d='M0 4Q5.5 1 11 4T22 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%;transition:background .5s}
+.rt-flag{position:absolute;bottom:0;width:2px;height:9px;background:rgba(255,255,255,.35);transform:translateX(-1px);transition:transform .35s,opacity .35s}
+.rt-flag.on{transform:translateX(-1px) scale(0);opacity:0}
+.rt-run{position:absolute;bottom:2px;left:0;width:44px;height:30px;transform:translateX(-50%)}
+.rt-run img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.rt-run.go img{animation:hop .28s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-3px) rotate(4deg)}}
+.rt-run.eat img{animation:eat .35s}
+@keyframes eat{50%{transform:scale(1.25)}}
+/* Portée de piano avec notes */
+.staff{position:absolute;top:34px;right:max(24px,calc((100vw - 1080px)/2 + 24px));width:230px;height:50px;pointer-events:none}
+.staff i{position:absolute;left:0;right:0;height:1px;background:rgba(22,21,26,.22)}
+.staff b{position:absolute;font-weight:400;font-size:22px;line-height:1;color:var(--accent);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.staff.in b{opacity:1;transform:none}
+@media(max-width:899px){.staff{display:none}}
+@media(prefers-reduced-motion:reduce){.rt-run.eat img,.rt-run.go img{animation:none}.staff b{transition:none}}
+/* Recherche globale */
+.sbtn{display:flex;align-items:center;gap:8px;margin-left:auto;background:transparent;border:1px solid #34323B;color:#B9B7C0;border-radius:999px;padding:6px 12px;cursor:pointer;font:500 .8rem var(--f-body)}
+.sbtn:hover{color:#fff;border-color:#6A6872}.sbtn kbd{font:inherit;font-size:.7rem;opacity:.6}
+.sr{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.55);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 0}
+.sr-box{width:min(560px,100%);background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
+.sr-box input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:500 1.05rem var(--f-body);outline:none;background:#fff;color:var(--ink)}
+.sr-box ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.sr-box li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.sr-box li small{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.sr-box li.on,.sr-box li:hover{background:#F3F1EE}
+.sr-box li.on b{color:var(--accent)}
+.sr-box .none{cursor:default;color:var(--muted)}.sr-box .none:hover{background:none}
+.sr-hint{margin:0;padding:10px 20px;font-size:.75rem;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:700px){.sbtn kbd{display:none}.sbtn{padding:6px 9px}}
+/* Partenariats */
+.pt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.pt-c{display:flex;gap:18px;align-items:flex-start}
+.pt-c>img{flex:none;width:72px;height:72px;object-fit:contain}
+.pt-c>img.pt-g{width:88px;height:auto;background:#fff;border-radius:14px;border:1px solid var(--line);padding:4px}
+.pt h3{font:600 1.05rem/1.25 var(--f-body)}.pt p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.acs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+.ac{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 16px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ac:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(22,21,26,.08);border-color:#B9B6AE}
+.ac-img{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#F3E4E7,#E9E4F2);overflow:hidden;margin-bottom:6px}
+.ac-img img{width:100%;height:100%;object-fit:cover}
+.ac-img em{font:400 1.5rem var(--f-display);font-style:normal;color:var(--accent)}
+.ac-t{font-weight:600;font-size:.92rem;line-height:1.3}.ac-c{font-size:.78rem;color:var(--muted)}
+.pt-a{display:inline-block;margin-top:22px;font-weight:600;font-size:.9rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+@media(max-width:800px){.pt{grid-template-columns:1fr;gap:32px}.acs{grid-template-columns:1fr}}
+/* Animations d'apparition */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.card,.featured{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.ac,.card{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><b>Elodie Parisot</b><span>Portfolio</span></a>
+    <div class="links">
+      <a href="#work" data-i="nWork"></a>
+      <a href="#about" data-i="nAbout"></a>
+      <a href="#beyond" data-i="nBeyond"></a>
+      <a href="#contact" data-i="nContact"></a>
+    </div>
+    <button type="button" class="sbtn" id="sbtn" data-al="sLabel" aria-label="Search"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="hero-photo"><img src="assets/hero-photo.jpg" alt="" width="1100" height="1650"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i="eyebrow"></p>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="heroSub"></p>
+      <div class="cta">
+        <a class="btn" href="#work" data-i="btnWork"></a>
+        <a class="btn alt" href="#contact" data-i="btnHello"></a>
+        <a class="btn alt" href="assets/CV-Elodie-Parisot.pdf" download data-cv data-i="btnCv"></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>5+</b><span data-i="g1"></span></div>
+    <div class="fact"><b class="stk">Unity · C#</b><span data-i="g0"></span></div>
+    <div class="fact"><b>2</b><span data-i="g2"></span></div>
+    <div class="fact"><b>1</b><span data-i="g4"></span></div>
+    <div class="fact"><b>1</b><span data-i="g5"></span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 data-i="workTitle"></h2>
+    <p class="lead" data-i="workIntro"></p>
+
+    <h3 class="sub" data-i="subPro"></h3>
+    <article class="featured" style="margin-bottom:24px">
+      <div class="visual"><img src="assets/abr2/cover.jpg" alt="Angry Birds Rush" width="1200" height="536"></div>
+      <div class="body">
+        <span class="label" data-i="abLabel"></span>
+        <h3 style="font:400 2rem/1.1 var(--f-display)">Angry Birds Rush</h3>
+        <p class="muted" data-i="abText"></p>
+        <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip" data-i="tagLive"></span></div>
+        <button type="button" class="more" data-p="angry" data-i="moreProj"></button>
+      </div>
+    </article>
+    <article class="featured">
+      <div class="visual"><img src="assets/beast/cover.jpg" alt="B.E.A.S.T." width="1200" height="536"></div>
+      <div class="body">
+        <span class="label" data-i="featLabel"></span>
+        <h3 style="font:400 2rem/1.1 var(--f-display)">B.E.A.S.T.</h3>
+        <p class="muted" data-i="featText"></p>
+        <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Apple Arcade</span><span class="chip">Nintendo Switch</span><span class="chip">Pégase 2025</span></div>
+        <button type="button" class="more" data-p="beast" data-i="moreProj"></button>
+      </div>
+    </article>
+    <article class="featured" style="margin-top:24px">
+      <div class="visual"><img src="assets/mp/cover.jpg" alt="Mon Plein" width="1200" height="536" loading="lazy"></div>
+      <div class="body">
+        <span class="label" data-i="mpLabel"></span>
+        <h3 style="font:400 2rem/1.1 var(--f-display)">Mon Plein</h3>
+        <p class="muted" data-i="mpText"></p>
+        <div class="tags"><span class="chip">Android</span><span class="chip">Google Play</span></div>
+        <button type="button" class="more" data-p="monplein" data-i="moreProj"></button>
+      </div>
+    </article>
+    <div class="grid3" style="margin-top:24px">
+      <article class="card">
+        <div class="media"><img class="cover" src="assets/acreos-car.jpg" alt="" loading="lazy" width="1200" height="536"></div>
+        <div class="cbody">
+          <span class="label" data-i="acLabel"></span>
+          <h3 data-i="c3title"></h3>
+          <p class="muted" data-i="c3text"></p>
+          <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span></div>
+          <button type="button" class="more" data-p="acreos" data-i="moreProj"></button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><img class="cover" src="assets/playstore.jpg" alt="" loading="lazy" width="768" height="615"></div>
+        <div class="cbody">
+          <span class="label" data-i="c2label"></span>
+          <h3 data-i="c2title"></h3>
+          <p class="muted" data-i="c2text"></p>
+          <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Mobile</span></div>
+          <button type="button" class="more" data-p="playstore" data-i="moreProj"></button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media poster"><img src="assets/naval-car.jpg" alt="" loading="lazy" width="1200" height="667"></div>
+        <div class="cbody">
+          <span class="label" data-i="nvLabel"></span>
+          <h3 data-i="nvTitle"></h3>
+          <p class="muted" data-i="nvText"></p>
+          <div class="tags"><span class="chip">Java</span><span class="chip">JavaFX</span><span class="chip">Modelio</span></div>
+          <button type="button" class="more" data-p="naval" data-i="moreProj"></button>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub" data-i="subSchool"></h3>
+    <div class="grid6">
+      <article class="card s3">
+        <div class="media poster"><img src="assets/c-fourinarow.jpg" alt="" loading="lazy" width="960" height="540"></div>
+        <div class="cbody">
+          <span class="label" data-i="v1label"></span>
+          <h3 data-i="v1title"></h3>
+          <div class="muted mini" data-i="v1text"></div>
+          <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Orbbec Astra Pro</span></div>
+        </div>
+      </article>
+      <article class="card s3">
+        <div class="media poster"><img src="assets/c-ant.jpg" alt="" loading="lazy" width="960" height="540"></div>
+        <div class="cbody">
+          <span class="label" data-i="v2label"></span>
+          <h3 data-i="v2title"></h3>
+          <div class="muted mini" data-i="v2text"></div>
+          <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">AR</span></div>
+        </div>
+      </article>
+      <article class="card s2">
+        <div class="media poster"><img src="assets/c-obelix.jpg" alt="" loading="lazy" width="960" height="540"></div>
+        <div class="cbody">
+          <span class="label" data-i="v3label"></span>
+          <h3 data-i="v3title"></h3>
+          <div class="muted mini" data-i="v3text"></div>
+          <div class="tags"><span class="chip">Unity</span><span class="chip">C#</span></div>
+        </div>
+      </article>
+      <article class="card s2">
+        <div class="media poster"><img src="assets/c-transport.jpg" alt="" loading="lazy" width="960" height="540"></div>
+        <div class="cbody">
+          <span class="label" data-i="v4label"></span>
+          <h3 data-i="v4title"></h3>
+          <div class="muted mini" data-i="v4text"></div>
+          <div class="tags"><span class="chip">Java</span><span class="chip">Android Studio</span></div>
+        </div>
+      </article>
+      <article class="card s2">
+        <div class="media poster"><img src="assets/c-summerschool.jpg" alt="" loading="lazy" width="960" height="540"></div>
+        <div class="cbody">
+          <span class="label" data-i="v5label"></span>
+          <h3 data-i="v5title"></h3>
+          <div class="muted mini" data-i="v5text"></div>
+          <div class="tags"><span class="chip">Python</span><span class="chip">Qt</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap about-grid">
+    <div>
+      <h2 data-i="aTitle"></h2>
+      <p class="lead" data-i="aText"></p>
+      <p class="lead" data-i="aText2"></p>
+      <div class="xps">
+        <div class="xp"><a class="xl" href="https://www.ohbibi.com" target="_blank" rel="noopener" aria-label="Oh Bibi"><img src="assets/logo/ohbibi.png" alt="" loading="lazy"></a><div class="xb"><h4><a href="https://www.ohbibi.com" target="_blank" rel="noopener">Oh Bibi <i>↗</i></a></h4><div class="xs">
+          <div class="xr"><div class="top"><b data-i="x1r"></b><span class="pill" data-i="x1d"></span></div><p data-i="x1t"></p></div>
+          <div class="xr"><div class="top"><b data-i="x2r"></b><span class="pill" data-i="x2d"></span></div><p data-i="x2t"></p></div>
+        </div></div></div>
+        <div class="xp"><a class="xl" href="https://www.acreos.fr" target="_blank" rel="noopener" aria-label="Acreos"><img src="assets/logo/acreos.png" alt="" loading="lazy"></a><div class="xb"><h4><a href="https://www.acreos.fr" target="_blank" rel="noopener">Acreos <i>↗</i></a></h4><div class="xr one"><div class="top"><b data-i="x3r"></b><span class="pill">2021 – 2022</span></div><p data-i="x3t"></p></div></div></div>
+        <div class="xp"><a class="xl" href="https://www.naval-group.com" target="_blank" rel="noopener" aria-label="Naval Group"><img src="assets/logo/naval.png" alt="" loading="lazy"></a><div class="xb"><h4><a href="https://www.naval-group.com" target="_blank" rel="noopener">Naval Group <i>↗</i></a></h4><div class="xr one"><div class="top"><b data-i="x4r"></b><span class="pill">2018 – 2021</span></div><p data-i="x4t"></p></div></div></div>
+        <div class="xp"><a class="xl" href="https://www.isep.fr/" target="_blank" rel="noopener" aria-label="ISEP"><img src="assets/logo/isep.png" alt="" loading="lazy"></a><div class="xb"><h4><a href="https://www.isep.fr/" target="_blank" rel="noopener" data-i="tl3a"></a></h4><div class="xr one"><div class="top"><b data-i="tl3"></b><span class="pill" data-i="x5d"></span></div></div></div></div>
+      </div>
+      <h3 class="sub" style="margin-top:56px" data-i="toolsTitle"></h3>
+      <p class="small" style="margin:-8px 0 20px" data-i="lvNote"></p>
+      <div class="skills">
+        <div><h3 data-i="tLang"></h3><span class="wrapchips"><span class="chip">Java</span><span class="chip main">C#</span><span class="chip">Python</span></span></div>
+        <div><h3 data-i="tEng"></h3><span class="wrapchips"><span class="chip main">Unity</span><span class="chip">Photon Fusion</span><span class="chip">Qt</span><span class="chip">Qt Creator</span></span></div>
+        <div><h3>Web</h3><span class="wrapchips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">SQL</span><span class="chip">PHP</span></span></div>
+        <div><h3 data-i="tVcs"></h3><span class="wrapchips"><span class="chip main">Git</span><span class="chip">SVN</span><span class="chip">Plastic</span></span></div>
+        <div><h3 data-i="tAi"></h3><span class="wrapchips"><span class="chip main">Claude Code</span><span class="chip main">Gemini</span><span class="chip main">ChatGPT</span></span></div>
+        <div><h3 data-i="tCi"></h3><span class="wrapchips"><span class="chip main">Jenkins</span><span class="chip">Sonar</span><span class="chip">Modelio (UML)</span></span></div>
+      </div>
+      <h3 class="sub" style="margin-top:40px" data-i="toolsCreaTitle"></h3>
+      <div class="skills">
+        <div><h3 data-i="cmDesign"></h3><span class="wrapchips"><span class="chip">Procreate</span><span class="chip main">Canva</span><span class="chip">Medibang</span></span></div>
+        <div><h3 data-i="cmVideo"></h3><span class="wrapchips"><span class="chip main">Filmora</span><span class="chip">VSDC</span></span></div>
+        <div><h3 data-i="cmProd"></h3><span class="wrapchips"><span class="chip main">Jira</span><span class="chip">Confluence</span><span class="chip main">Notion</span><span class="chip">Miro</span><span class="chip">Trello</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond" class="beyond">
+  <div class="wrap">
+    <h2 data-i="bTitle"></h2>
+    <p class="lead" data-i="bIntro"></p>
+    <div class="row-links">
+      <a class="btn alt sm" href="#drawings" data-i="nDraw"></a>
+      <a class="btn alt sm" href="#book" data-i="nBook"></a>
+      <a class="btn alt sm" href="#community" data-i="nComm"></a>
+      <a class="btn alt sm" href="#piano" data-i="nPiano"></a>
+    </div>
+  </div>
+</section>
+
+<section id="drawings" class="band-dark">
+  <div class="wrap">
+    <h2 data-i="dTitle"></h2>
+    <p class="lead" data-i="dIntro"></p>
+    <blockquote class="quote"><p data-i="dQuote"></p><cite data-i="dCite"></cite></blockquote>
+    <div class="masonry" id="gallery"></div>
+    <div class="row-links">
+      <button type="button" class="btn" id="more"></button>
+      <a class="btn" href="https://www.youtube.com/c/EloDraw" data-i="dYt"></a>
+      <a class="btn alt" href="https://www.instagram.com/elodrawyt/" data-i="dIg"></a>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="band">
+  <div class="wrap">
+    <div class="book-grid">
+      <img class="book-cover" src="assets/livre.jpg" alt="Dessiner et colorier aux feutres à alcool" width="800" height="800" loading="lazy">
+      <div>
+        <span class="eyebrow" data-i="bkLabel"></span>
+        <h2 data-i="bkTitle"></h2>
+        <p class="lead" data-i="bkText"></p>
+        <p class="muted" data-i="bkText2"></p>
+        <ul class="llist bk-meta">
+          <li><b data-i="bkPub"></b><span>Éditions Un Dimanche Après-Midi</span></li>
+          <li><b data-i="bkDate"></b><span data-i="bkDateV"></span></li>
+          <li><b>ISBN</b><span>978-2-37817-153-7</span></li>
+        </ul>
+        <div class="row-links"><a class="btn" href="https://undimancheapresmidi.fr/products/dessiner-et-colorier-aux-feutres-a-alcool" rel="noopener" data-i="bkBtn"></a></div>
+      </div>
+    </div>
+    <div class="spreads">
+      <figure><img src="assets/livre-2.jpg" alt="" loading="lazy"><figcaption data-i="bkC1"></figcaption></figure>
+      <figure><img src="assets/livre-3.jpg" alt="" loading="lazy"><figcaption data-i="bkC2"></figcaption></figure>
+    </div>
+    <div class="spreads inside">
+      <figure><img src="assets/livre-int-a.jpg" alt="" loading="lazy"><figcaption data-i="bkI1"></figcaption></figure>
+      <figure><img src="assets/livre-int-b.jpg" alt="" loading="lazy"><figcaption data-i="bkI2"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2 data-i="cmTitle"></h2>
+    <p class="lead" data-i="cmIntro"></p>
+    <div class="stats three">
+      <a class="stat" href="https://www.youtube.com/@EloDraw" target="_blank" rel="noopener"><b>15k</b><em>EloDraw <i>↗</i></em><span data-i="cmElo"></span></a>
+      <a class="stat" href="https://www.youtube.com/@Ashtax" target="_blank" rel="noopener"><b>760k</b><em>Ashtax <i>↗</i></em><span data-i="cmAsh"></span></a>
+      <a class="stat" href="https://www.youtube.com/@ChaDessin" target="_blank" rel="noopener"><b>280k</b><em>ChaDessin <i>↗</i></em><span data-i="cmCha"></span></a>
+    </div>
+    <div class="pt">
+      <div class="pt-c">
+        <img src="assets/logo/supercell-creators.png" alt="" width="72" height="72">
+        <div><h3 data-i="ptScT"></h3><p data-i="ptScP"></p></div>
+      </div>
+      <div class="pt-c">
+        <img class="pt-g" src="assets/logo/geant.png" alt="Le Géant des Beaux-Arts" width="88" height="82">
+        <div><h3 data-i="ptGaT"></h3><p data-i="ptGaP"></p></div>
+      </div>
+    </div>
+    <div class="acs"><a class="ac" href="https://lateliergeant.geant-beaux-arts.fr/100-pour-cent-artistes/test-des-crayons-aquarellables-mondeluz-lavis-delodraw/" target="_blank" rel="noopener"><span class="ac-img"><img src="assets/art-mondeluz.jpg" alt="" loading="lazy" width="720" height="405"></span><span class="ac-t">Test des crayons aquarellables Mondeluz : l’avis d’EloDraw</span><span class="ac-c">Dessin et pastels</span></a><a class="ac" href="https://lateliergeant.geant-beaux-arts.fr/100-pour-cent-artistes/elodraw-decouvre-la-gouache-jelly-himi/" target="_blank" rel="noopener"><span class="ac-img"><img src="assets/art-gouache.jpg" alt="" loading="lazy" width="720" height="405"></span><span class="ac-t">EloDraw découvre la gouache Jelly HIMI</span><span class="ac-c">Peinture</span></a></div>
+    <a class="pt-a" href="https://lateliergeant.geant-beaux-arts.fr/tag/elodraw/" target="_blank" rel="noopener" data-i="ptGaB"></a>
+  </div>
+</section>
+
+<section id="piano" class="band" style="position:relative">
+  <div class="staff" aria-hidden="true"><i style="top:10px"></i><i style="top:18px"></i><i style="top:26px"></i><i style="top:34px"></i><i style="top:42px"></i><b style="left:8px;top:22px;transition-delay:0.0s">♫</b><b style="left:35px;top:14px;transition-delay:0.5s">♪</b><b style="left:62px;top:6px;transition-delay:1.0s">♫</b><b style="left:89px;top:14px;transition-delay:1.5s">♪</b><b style="left:116px;top:-2px;transition-delay:2.0s">♫</b><b style="left:143px;top:6px;transition-delay:2.5s">♪</b><b style="left:170px;top:14px;transition-delay:3.0s">♫</b><b style="left:197px;top:22px;transition-delay:3.5s">♪</b></div>
+  <div class="wrap">
+    <h2 data-i="pTitle"></h2>
+    <blockquote class="quote lt"><p data-i="pQuote"></p><cite>Ray Charles</cite></blockquote>
+    <p class="lead" data-i="pText"></p>
+    <div class="shots four">
+      <figure><img src="assets/piano-1.jpg" alt="" loading="lazy"><figcaption data-i="pc1"></figcaption></figure>
+      <figure><img src="assets/piano-2.jpg" alt="" loading="lazy"><figcaption data-i="pc2"></figcaption></figure>
+      <figure><img src="assets/piano-3.jpg" alt="" loading="lazy"><figcaption data-i="pc3"></figcaption></figure>
+      <figure><img src="assets/piano-today.jpg" alt="" loading="lazy"><figcaption data-i="pc4"></figcaption></figure>
+    </div>
+    <div class="row-links">
+      <a class="btn" href="https://youtu.be/D0YOIml2WHw" rel="noopener" data-i="pV1"></a>
+      <a class="btn alt" href="https://youtu.be/3fHiMz9Bx3I" rel="noopener" data-i="pV2"></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 data-i="kTitle"></h2>
+    <p class="lead" data-i="kText"></p>
+    <p style="margin:0 0 18px"><a class="btn alt" href="assets/CV-Elodie-Parisot.pdf" download data-cv data-i="btnCv"></a></p>
+    <a class="mail" href="mailto:elodie.parisot@live.fr">elodie.parisot@live.fr</a>
+    <div class="socials">
+      <a class="btn sm" href="https://www.linkedin.com/in/elodie-parisot-a5169b69/">LinkedIn</a>
+      <a class="btn sm" href="https://www.instagram.com/elodrawyt/">Instagram</a>
+      <a class="btn sm" href="https://www.youtube.com/c/EloDraw">YouTube</a>
+      <a class="btn sm" href="https://x.com/elodrawyt">X / Twitter</a>
+      <a class="btn sm" href="https://www.facebook.com/elodie.louvel.2/">Facebook</a>
+    </div>
+    <footer>© 2026 Elodie Parisot</footer>
+  </div>
+</section>
+
+</main>
+
+<div class="sr" id="sr" hidden role="dialog" aria-modal="true" aria-labelledby="srin">
+  <div class="sr-box">
+    <input id="srin" type="search" autocomplete="off" spellcheck="false">
+    <ul id="srl" role="listbox"></ul>
+    <p class="sr-hint" id="srh"></p>
+  </div>
+</div>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmt">
+  <div class="pm-sheet" id="pmsheet">
+    <button type="button" class="pm-x" id="pmx" data-al="pmClose">×</button>
+    <div id="pmbody"></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-al="lbLabel">
+  <button type="button" class="lb-x" id="lbx" data-al="lbClose">×</button>
+  <button type="button" class="lb-n lb-prev" id="lbp" data-al="lbPrev">‹</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button type="button" class="lb-n lb-next" id="lbn" data-al="lbNext">›</button>
+</div>
+
+<script>
+/* Dictionnaire EN / FR */
+const I = {
+  en: {
+    moreProj:'Read more <span>→</span>', acLabel:'Acreos · 2021 – 2022', c2title:'Puissance 4', nvLabel:'Naval Group · 2018 – 2021', nvTitle:'Software engineer', nvText:'Three years of apprenticeship on the combat management system of a major French naval defense group.', v2title:'Ant Game Simulation', v3title:'The Hunt', vidNote:'Presentation video, in English.', pmClose:'Close',
+    nWork:'Projects', nDraw:'Drawings', nComm:'Community', nPiano:'Piano', nAbout:'About', nContact:'Contact',
+    eyebrow:'Gameplay developer at Oh Bibi · ISEP engineering degree',
+    h1:'I <em>build games</em> and <em>draw</em> in my free time.',
+    heroSub:'I program video games, mostly gameplay, in Unity and C#. Outside work, I draw and run a YouTube channel, EloDraw. I also love playing the piano!',
+    btnWork:'See my projects', btnCv:'Download my CV ↓', btnHello:'Get in touch',
+    workTitle:'Projects', workIntro:'From school projects to published mobile games.',
+    subPro:'Professional and personal', subSchool:'School projects',
+    featLabel:'Oh Bibi × Apple · 2022 – Feb 2024',
+    abLabel:'Oh Bibi × Rovio · Feb 2024 – Dec 2026',
+    mpLabel:'Personal · July 2026', mpText:'An Android app to track fuel budget, consumption and maintenance, built for LPG / petrol dual-fuel vehicles. Published on Google Play.',
+    abText:'A mobile runner inspired by Subway Surfers and Monopoly Go (Luck Battle principle), set in the Angry Birds universe. I designed the project’s first architecture and built several social features: the tournament, sticker collections, player-versus-player events, the AFunc anti-cheat system, and more, up to the game’s shutdown.',
+    featText:'Main developer on B.E.A.S.T., a game available on Apple Arcade (iOS, tvOS and macOS) and on Nintendo Switch, winner of the Pégase for Best Mobile Game 2025. I developed the Apple and Switch systems and the gameplay, with Unity and C#, at Oh Bibi.',
+    c3title:'Real-time simulators', c3text:'Real-time car and truck simulators at Acreos, a French company that makes training simulators. I worked on a simulator for the driving-test exam.',
+    c2label:'Personal · June 2022', c2text:'An arcade Connect Four with special-effect tokens, to stand out from the ordinary. Published on the Play Store in two months to learn how to publish a game. Three AI difficulty levels.',
+    v1label:'School · 4 months · Feb 2021 · team of 3', v1title:'Hand-controlled Connect Four', v1text:'<ul><li>A Connect Four on PC, controlled by hand movements</li><li>Orbbec Astra Pro camera to track the hand</li><li>Open then close the hand to confirm a choice</li><li>Little documentation available: lots of testing</li></ul>',
+    v2label:'School · 4 months · Oct 2020 · team of 3', v2text:'<ul><li>Simulation of an ant colony on PC and on smartphone</li><li>Control the ants, make them attack the spiders, follow each other and bring back food</li><li><strong>My part: the augmented reality</strong> on smartphone, with detection of a real-world plane to place the ants, enemies and food</li><li>Pause, save, and remove the marker to look at the scene</li></ul>',
+    v3label:'School · 1 month · Sept 2020 · solo', v3text:'<ul><li>First game on Unity</li><li>Tests of particles, audio and visual effects</li><li>Game menu, saving, etc.</li></ul>',
+    v4label:'School · 4 months · Oct 2020 · solo', v4title:'Public transport app', v4text:'<ul><li>Access to metro, tram and RER stations</li><li>Trip shown station by station</li></ul>',
+    v5label:'Summer school, Norway · July 2019 · team of 2', v5title:'Mini-games at OsloMet', v5text:'<ul><li>Two mini-games in Python with Qt</li><li>“The Lost Man”: find your house as fast as possible, with several difficulty levels</li><li>“Terra Branford Adventures”: a Mario-style platform game, with three difficulty levels (number of lives) and several maps</li></ul>',
+    toolsTitle:'Toolbox · development', toolsCreaTitle:'Toolbox · design, video and management', lvNote:'The tools in black are the ones I use the most.', tLang:'Languages', tEng:'Engines', tVcs:'Version control',tCi:'CI and modeling', tAi:'Everyday AI',
+    dTitle:'Drawings', dIntro:'I have drawn since I was a kid, mostly cartoon and video game characters. I mostly use alcohol markers and acrylic markers.',
+    dYt:'Watch on YouTube', dIg:'Follow on Instagram',
+more:'Show all {n} drawings',
+    lbLabel:'Drawing viewer', lbClose:'Close', lbPrev:'Previous drawing', lbNext:'Next drawing',
+    nBook:'Book', bkLabel:'Author', bkTitle:'Draw and color with alcohol markers',
+    bkText:'My book, published in October 2026: a guide for beginners and intermediate artists, with techniques and landscapes explained step by step.',
+    bkText2:'It starts with the choice of materials and paper, then the basics (colors, flat tints, gradients), perspective and textures. Ten landscapes are then detailed step by step: sunset, enchanted forest, Mont-Saint-Michel… 128 pages in total.',
+    bkC1:'A step-by-step from the book: Navagio Bay, Greece', bkC2:'A step-by-step from the book: a Japanese city in the rain',
+    bkI1:'Chapter 1: the essential materials', bkI2:'Chapter 2: the basic techniques',
+    bkPub:'Publisher', bkDate:'Release', bkDateV:'October 2026', bkBtn:'See the book',
+    cmTitle:'Community', cmIntro:'I run a YouTube channel, EloDraw, and I moderate the communities (Discord and YouTube) of bigger content creators.',
+
+    pTitle:'Piano through the years', pText:'I have played piano since I was 5. My sister posted two of my pieces on YouTube.',
+    aTitle:'About me', aText:'I’m a software engineer with a five-year master’s degree, and I’m passionate about making video games. I love mobile games in general, especially Supercell’s.',
+    aText2:'I started with Java, then moved to Unity and C# for gameplay, first at Acreos and now at Oh Bibi. I also love to draw: Marvel, Kirby, Nintendo and Supercell are my favorite universes.',
+    dQuote:'“Drawing expresses feelings much stronger than words.”', dCite:'Tarek, French comic book writer',
+    pQuote:'“The important thing is to feel your music, really feel it and believe it.”', pV1:'Beethoven, “Tempest” (3rd mvt.) on YouTube', pV2:'Schumann, Arabesque Op. 18 on YouTube',
+    pc1:'At the start', pc2:'A few years later', pc3:'Later still', pc4:'Today',
+    cmElo:'subscribers. My drawing videos, two a week: Clash Royale loading screens, Brawl Stars tutorials, current-event illustrations.',
+
+    cmAsh:'subscribers. I moderate the Discord and YouTube of this Clash Royale channel.', cmCha:'subscribers. I moderate the Discord and YouTube of this drawing channel.',
+    cmDesign:'Design', cmVideo:'Video', cmProd:'Productivity',
+tl3a:'Engineering degree <i>↗</i>', tl3:'Software engineering, five years of study',
+    x1r:'Main gameplay developer · Angry Birds Rush', x1d:'Feb 2024 – Dec 2026', x1t:'Initial architecture, runner, sticker collections, tournaments, player events, Facebook login and an anti-cheat system on <strong>Angry Birds Rush</strong>, with Rovio.', x2r:'Main developer · B.E.A.S.T.', x2d:'2022 – Feb 2024', x2t:'Apple systems (cloud save, leaderboard, achievements), Switch system and gameplay for <strong>B.E.A.S.T.</strong>, published on <strong>Apple Arcade</strong> and <strong>Nintendo Switch</strong>.', x3r:'Main developer', x3t:'<strong>Real-time car and truck simulators</strong> in Unity, including a driving-test simulator.', x4r:'Software engineer, work-study', x4t:'Three years on a <strong>combat management system</strong> in Java, for a major naval defense group.', x5d:'5 years',
+    tagLive:'Live game',
+    nBeyond:'Beyond code', bTitle:'Beyond code', bIntro:'Drawings, my book, a YouTube channel and piano…',
+    g1:'years in game development, on mobile and Apple platforms', g2:'games published at Oh Bibi: Angry Birds Rush and B.E.A.S.T.', g4:'book published, on drawing with alcohol markers (2026)',
+    g0:'main stack, for gameplay programming',
+    g5:'Pégase for Best Mobile Game 2025, for B.E.A.S.T.',
+    sLabel:'Search', sPh:'Search: Unity, Switch, piano, Kirby…', sEmpty:'No result', sHint:'↑ ↓ to navigate · Enter to open · Esc to close', sProj:'Project', sSec:'Section', sTool:'Tools', sDraw:'Drawings',
+    ptScT:'Official Supercell creator', ptScP:'Supercell Creator since 2021, thanks to my regular YouTube content. I get early access to updates and have other perks!', ptGaT:'Partner of Géant des Beaux-Arts', ptGaP:'For two and a half years, I have published one article a month on their blog, L’Atelier Géant: tutorials and art supply tests (in French).', ptGaB:'See all my articles ↗',
+    kTitle:'Let’s talk', kText:'A question, a project or just a hello? Write to me.'
+  },
+  fr: {
+    moreProj:'En savoir plus <span>→</span>', acLabel:'Acreos · 2021 – 2022', c2title:'Puissance 4', nvLabel:'Naval Group · 2018 – 2021', nvTitle:'Ingénieure logiciel', nvText:'Trois ans en alternance sur un système de gestion de combat, pour un grand groupe français de défense navale.', v2title:'Simulation de fourmis', v3title:'The Hunt', vidNote:'Vidéo de présentation, en anglais.', pmClose:'Fermer',
+    nWork:'Projets', nDraw:'Dessins', nComm:'Communauté', nPiano:'Piano', nAbout:'À propos', nContact:'Contact',
+    eyebrow:'Développeuse gameplay chez Oh Bibi · Diplôme d’ingénieur ISEP',
+    h1:'Je <em>développe des jeux</em> et je <em>dessine</em> dans mon temps libre.',
+    heroSub:'Je programme des jeux vidéo, essentiellement le gameplay, sur Unity et en C#. En dehors du travail, je dessine et je tiens une chaîne YouTube, EloDraw. J’aime aussi beaucoup le piano !',
+    btnWork:'Voir mes projets', btnCv:'Télécharger mon CV ↓', btnHello:'Me contacter',
+    workTitle:'Projets', workIntro:'Des projets d’école aux jeux mobiles publiés.',
+    subPro:'Pro et perso', subSchool:'Projets d’école',
+    featLabel:'Oh Bibi × Apple · 2022 – févr. 2024',
+    abLabel:'Oh Bibi × Rovio · févr. 2024 – déc. 2026',
+    mpLabel:'Perso · juillet 2026', mpText:'Une appli Android pour suivre son budget carburant, sa consommation et l’entretien de son véhicule, pensée pour les voitures bicarburation GPL / essence. Disponible sur Google Play.',
+    abText:'Un runner mobile qui s’inspire de Subway Surfers et de Monopoly Go (principe du Luck Battle), dans l’univers d’Angry Birds. J’ai conçu la première architecture du projet et développé plusieurs features sociales : le tournoi, les collections de stickers, les événements entre joueurs, le système AFunc contre la triche, etc., jusqu’à la fermeture du jeu.',
+    featText:'Développeuse principale sur B.E.A.S.T., un jeu disponible sur Apple Arcade (iOS, tvOS et macOS) et sur Nintendo Switch, récompensé par le Pégase du meilleur jeu mobile 2025. J’ai développé les systèmes Apple et Switch ainsi que le gameplay, avec Unity et C#, chez Oh Bibi.',
+    c3title:'Simulateurs temps réel', c3text:'Simulateurs en temps réel de voiture ou de camion chez Acreos, une entreprise française de simulateurs de formation. Travail sur un simulateur de conduite pour l’examen du permis.',
+    c2label:'Perso · juin 2022', c2text:'Un Puissance 4 arcade avec des jetons à effet, pour sortir de l’ordinaire. Publié sur le Play Store en deux mois pour me former à la publication d’un jeu. Trois niveaux de difficulté pour l’IA.',
+    v1label:'École · 4 mois · fév. 2021 · équipe de 3', v1title:'Puissance 4 contrôlé par la main', v1text:'<ul><li>Un Puissance 4 sur PC, piloté par les mouvements de la main</li><li>Caméra Orbbec Astra Pro pour suivre la main</li><li>Ouvrir puis fermer la main pour valider un choix</li><li>Peu de documentation disponible : beaucoup de tests</li></ul>',
+    v2label:'École · 4 mois · oct. 2020 · équipe de 3', v2text:'<ul><li>Simulation d’une colonie de fourmis sur PC et sur smartphone</li><li>On contrôle les fourmis, on les fait attaquer les araignées, se suivre et rapporter de la nourriture</li><li><strong>Ma partie : la réalité augmentée</strong> sur smartphone, avec détection d’un plan du monde réel pour poser les fourmis, les ennemis et la nourriture</li><li>Pause, sauvegarde, et retrait du marqueur pour observer la scène</li></ul>',
+    v3label:'École · 1 mois · sept. 2020 · solo', v3text:'<ul><li>Premier jeu sur Unity</li><li>Test de particules, effets audio et visuels</li><li>Menu de jeu, sauvegarde, etc.</li></ul>',
+    v4label:'École · 4 mois · oct. 2020 · solo', v4title:'Application de transports', v4text:'<ul><li>Accès aux stations de métro, tram et RER</li><li>Trajet affiché station par station</li></ul>',
+    v5label:'Summer school, Norvège · juil. 2019 · équipe de 2', v5title:'Mini-jeux à OsloMet', v5text:'<ul><li>Deux mini-jeux en Python avec Qt</li><li>« The Lost Man » : retrouver sa maison le plus vite possible, avec plusieurs niveaux de difficulté</li><li>« Terra Branford Adventures » : un jeu de plateforme à la Mario, avec trois niveaux de difficulté (nombre de vies) et plusieurs maps</li></ul>',
+    toolsTitle:'Boîte à outils · développement', toolsCreaTitle:'Boîte à outils · design, vidéo et gestion', lvNote:'Les outils en noir sont ceux que j’utilise le plus.', tLang:'Langages', tEng:'Moteurs', tVcs:'Versions',tCi:'CI et modélisation', tAi:'IA au quotidien',
+    dTitle:'Dessins', dIntro:'Je dessine depuis l’enfance, surtout des personnages de dessins animés et de jeux vidéo. J’utilise surtout des feutres à alcool et des marqueurs acryliques.',
+    dYt:'Voir sur YouTube', dIg:'Suivre sur Instagram',
+more:'Voir les {n} dessins',
+    lbLabel:'Visionneuse de dessins', lbClose:'Fermer', lbPrev:'Dessin précédent', lbNext:'Dessin suivant',
+    nBook:'Livre', bkLabel:'Auteure', bkTitle:'Dessiner et colorier aux feutres à alcool',
+    bkText:'Mon livre, paru en octobre 2026 : un guide pour les débutants et les dessinateurs de niveau intermédiaire, avec des techniques et des paysages expliqués pas à pas.',
+    bkText2:'Il commence par le choix du matériel et du papier, puis les bases (couleurs, aplats, dégradés), la perspective et les textures. Dix paysages sont ensuite détaillés pas à pas : coucher de soleil, forêt enchantée, Mont-Saint-Michel… 128 pages au total.',
+    bkC1:'Un pas-à-pas du livre : la Baie du Naufrage, en Grèce', bkC2:'Un pas-à-pas du livre : une ville japonaise sous la pluie',
+    bkI1:'Chapitre 1 : le matériel indispensable', bkI2:'Chapitre 2 : les techniques de base',
+    bkPub:'Éditeur', bkDate:'Parution', bkDateV:'Octobre 2026', bkBtn:'Voir le livre',
+    cmTitle:'Communauté', cmIntro:'Je tiens une chaîne YouTube, EloDraw, et je modère les communautés (Discord et YouTube) de plus gros créateurs de contenu.',
+
+    pTitle:'Le piano au fil des années', pText:'Je joue du piano depuis l’âge de 5 ans. Ma sœur a publié deux de mes morceaux sur YouTube.',
+    aTitle:'À propos', aText:'Ingénieure logiciel (master, bac +5), je suis passionnée par la création de jeux vidéo. J’aime les jeux mobiles en général, et surtout ceux de Supercell.',
+    aText2:'J’ai commencé par Java, puis je suis passée à Unity et C# pour le gameplay, d’abord chez Acreos puis chez Oh Bibi. J’aime aussi dessiner : Marvel, Kirby, Nintendo et Supercell sont mes univers préférés.',
+    dQuote:'« Le dessin exprime les sentiments bien plus fort que les mots. »', dCite:'Tarek, scénariste de bande dessinée français',
+    pQuote:'« L’important, c’est de ressentir sa musique, vraiment la ressentir, et d’y croire. »', pV1:'Beethoven, « La Tempête » (3e mvt.) sur YouTube', pV2:'Schumann, Arabesque op. 18 sur YouTube',
+    pc1:'Les débuts', pc2:'Quelques années plus tard', pc3:'Plus tard encore', pc4:'Aujourd’hui',
+    cmElo:'abonnés. Mes vidéos de dessin, deux par semaine : écrans de chargement Clash Royale, tutoriels Brawl Stars, illustrations d’actualité.',
+
+    cmAsh:'abonnés. Je modère le Discord et YouTube de cette chaîne sur Clash Royale.', cmCha:'abonnés. Je modère le Discord et YouTube de cette chaîne de dessin.',
+    cmDesign:'Design', cmVideo:'Vidéo', cmProd:'Productivité',
+tl3a:'Diplôme d’ingénieur <i>↗</i>', tl3:'Ingénierie logicielle, cinq ans d’études',
+    x1r:'Développeuse gameplay principale · Angry Birds Rush', x1d:'févr. 2024 – déc. 2026', x1t:'Architecture initiale, runner, collections de stickers, tournois, événements entre joueurs, connexion Facebook et système anti-triche sur <strong>Angry Birds Rush</strong>, avec Rovio.', x2r:'Développeuse principale · B.E.A.S.T.', x2d:'2022 – févr. 2024', x2t:'Systèmes Apple (cloud save, leaderboard, achievements), système Switch et gameplay de <strong>B.E.A.S.T.</strong>, publié sur <strong>Apple Arcade</strong> et <strong>Nintendo Switch</strong>.', x3r:'Développeuse principale', x3t:'<strong>Simulateurs en temps réel de voiture et de camion</strong> sous Unity, dont un simulateur de conduite pour l’examen du permis.', x4r:'Ingénieure logiciel en alternance', x4t:'Trois ans sur un <strong>système de gestion de combat</strong> en Java, pour un grand groupe de défense navale.', x5d:'5 ans',
+    tagLive:'Jeu live',
+    nBeyond:'Au-delà du code', bTitle:'Au-delà du code', bIntro:'Dessins, mon livre, une chaîne YouTube et du piano…',
+    g1:'ans de développement de jeux, sur mobile et Apple', g2:'jeux publiés chez Oh Bibi : Angry Birds Rush et B.E.A.S.T.', g4:'livre publié : dessiner et colorier aux feutres à alcool (2026)',
+    g0:'ma stack principale, pour le gameplay',
+    g5:'Pégase, meilleur jeu mobile 2025, pour B.E.A.S.T.',
+    sLabel:'Rechercher', sPh:'Rechercher : Unity, Switch, piano, Kirby…', sEmpty:'Aucun résultat', sHint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer', sProj:'Projet', sSec:'Section', sTool:'Outils', sDraw:'Dessins',
+    ptScT:'Créatrice Supercell officielle', ptScP:'Supercell Creator depuis 2021, grâce à mon contenu régulier sur YouTube ! Je suis au courant des mises à jour en avant-première et j’ai d’autres privilèges !', ptGaT:'Partenaire de Géant des Beaux-Arts', ptGaP:'Depuis deux ans et demi, je publie un article par mois sur leur blog, L’Atelier Géant : tutoriels et tests de matériel.', ptGaB:'Voir tous mes articles ↗',
+    kTitle:'Parlons-en', kText:'Une question, un projet ou juste un bonjour ? Écrivez-moi.'
+  }
+};
+let lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const t = k => I[lang][k];
+
+/* ---------- Galerie de dessins ---------- */
+const ART = [{"i":9,"s":"assets/art/cr-saison22.jpg","c":"games","t":["Loading screen, season 22","Écran de chargement, saison 22"],"k":null,"y":"2021","w":583,"h":1090},{"i":105,"s":"assets/art/lac.jpg","c":"games","t":["Misty lake","Lac brumeux"],"k":null,"y":"2024","w":1084,"h":582},{"i":101,"s":"assets/art/cr-roses.jpg","c":"games","t":["Valentine’s Day, Clash Royale","Saint-Valentin, Clash Royale"],"k":null,"y":"2026","w":738,"h":1088},{"i":31,"s":"assets/art/031.jpg","c":"hero","t":["Deadpool","Deadpool"],"k":null,"y":"2021","w":705,"h":1024},{"i":102,"s":"assets/art/cr-bataille.jpg","c":"games","t":["Clash Royale","Clash Royale"],"k":null,"y":"2026","w":728,"h":1090},{"i":33,"s":"assets/art/033.jpg","c":"hero","t":["Spider-Man","Spider-Man"],"k":null,"y":"2021","w":695,"h":1024},{"i":32,"s":"assets/art/032.jpg","c":"hero","t":["Iron Man","Iron Man"],"k":null,"y":"2021","w":709,"h":1024},{"i":106,"s":"assets/art/vague.jpg","c":"games","t":["The wave","La vague"],"k":null,"y":"2022","w":1084,"h":584}];
+const FEATURED = 24;
+let filter = 'all', showAll = false, items = [], lbList = [], lbPos = 0, lbOpener = null;
+const gal = document.getElementById('gallery'), more = document.getElementById('more');
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+
+// Titre d'un dessin dans la langue courante
+const artTitle = a => a.t[lang === 'fr' ? 1 : 0];
+// Légende : titre, technique, année
+const artCaption = a => [artTitle(a), a.k ? a.k[lang === 'fr' ? 1 : 0] : '', a.y].filter(Boolean).join(' · ');
+
+ART.forEach((a, n) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'art'; b.style.aspectRatio = a.w + '/' + a.h;
+  const img = new Image(); img.src = a.s; img.loading = 'lazy'; img.width = a.w; img.height = a.h;
+  b.appendChild(img);
+  b.onclick = () => openLB(a, b);
+  gal.appendChild(b); items.push({ a, b, img, n });
+});
+
+// Met à jour la visibilité des dessins et les filtres
+function refresh() {
+  items.forEach(({ a, b, n }) => { b.hidden = !(filter === 'all' ? (showAll || n < FEATURED) : a.c === filter); });
+  more.hidden = !(filter === 'all' && !showAll && ART.length > FEATURED);
+  more.textContent = t('more').replace('{n}', ART.length);
+  items.forEach(({ a, img }) => { img.alt = artTitle(a); });
+}
+more.onclick = () => { showAll = true; refresh(); };
+
+// Visionneuse
+function showLB() {
+  const a = lbList[lbPos];
+  lbimg.src = a.s; lbimg.alt = artTitle(a); lbcap.textContent = artCaption(a);
+}
+function openLB(a, opener) {
+  lbList = items.filter(x => !x.b.hidden).map(x => x.a);
+  lbPos = lbList.indexOf(a); lbOpener = opener;
+  showLB(); lb.hidden = false; document.body.style.overflow = 'hidden';
+  document.getElementById('lbx').focus();
+}
+function closeLB() { lb.hidden = true; document.body.style.overflow = ''; if (lbOpener) lbOpener.focus({ preventScroll: true }); }
+function stepLB(d) { lbPos = (lbPos + d + lbList.length) % lbList.length; showLB(); }
+document.getElementById('lbx').onclick = closeLB;
+document.getElementById('lbp').onclick = () => stepLB(-1);
+document.getElementById('lbn').onclick = () => stepLB(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeLB();
+  else if (e.key === 'ArrowLeft') stepLB(-1);
+  else if (e.key === 'ArrowRight') stepLB(1);
+});
+
+
+/* ---------- Fiches projets ---------- */
+// Blocs : ['p',en,fr] ['h',en,fr] ['ul',[[en,fr]...]] ['imgs',[[src,capEn,capFr]...],'phones'?] ['video',src,poster] ['links',[[url,en,fr]...]]
+const PROJ = {
+  angry: { label:['Oh Bibi × Rovio · Feb 2024 – Dec 2026','Oh Bibi × Rovio · févr. 2024 – déc. 2026'], title:['Angry Birds Rush','Angry Birds Rush'], tags:['Unity','C#','Mobile',['Live game','Jeu live'],['A/B testing','A/B tests']],
+    m:[['Role','Rôle','Main gameplay developer','Développeuse gameplay principale'],['Engine','Moteur','Unity','Unity'],['Platform','Plateforme','iOS and Android','iOS et Android'],['Team','Équipe','About 30 people','Environ 30 personnes']], b:[
+    ['p','Angry Birds Rush is a mobile runner set in the Angry Birds universe, in a Luck Battle style. You start a “run”, collect rewards, build your camp, take part in tournaments and interact with your friends. You can also attack other players. I joined the project in February 2024, after B.E.A.S.T., and worked on it until the game was shut down, around December 2026.','Angry Birds Rush est un runner mobile dans l’univers d’Angry Birds, avec un style de Luck Battle. On lance une « run », on collecte des récompenses, on construit son camp, on participe à des tournois et on interagit avec ses amis. On peut également attaquer les autres. J’ai rejoint le projet en février 2024, après B.E.A.S.T., et j’y ai travaillé jusqu’à la fermeture du jeu, vers décembre 2026.'],
+    ['imgs',[['assets/abr2/sling2.jpg','Preview of the runner','Aperçu du runner']],'phones'],
+    ['h','Architecture and security','Architecture et sécurité'],
+    ['ul',[['The first architecture of the project.','La première architecture du projet.'],['The AFunc system against cheating, and code protection.','Le système AFunc contre la triche et la sécurisation du code.'],['An A/B testing system.','Un système d’A/B tests.'],['Modifiers: temporary events, such as Gold Rush to double rewards, Landmark Lover to temporarily reduce building costs, and more.','Les modifiers : des événements temporaires, comme le Gold Rush pour doubler ses récompenses, le Landmark Lover pour réduire temporairement les coûts sur les bâtiments à construire, et d’autres encore.']]],
+    ['h','Gameplay','Gameplay'],
+    ['ul',[['The runner and the props to collect during the run.','Le runner et les props à récupérer pendant la course.'],['The birds’ powers.','Les pouvoirs des oiseaux.'],['Rival Event: two players are matched and face each other, with other social interactions between players.','Rival Event : deux joueurs sont mis en relation et s’affrontent, avec d’autres interactions sociales entre joueurs.'],['The Mastermind mini-game.','Le mini-jeu Mastermind.']]],
+    ['imgs',[['assets/abr2/social.jpg','Social prop in the runner','Prop social dans le runner'],['assets/abr2/demolition.jpg','Bird power: demolition','Pouvoir d’oiseau : démolition'],['assets/abr2/mastermind.jpg','The Mastermind mini-game','Le mini-jeu Mastermind']],'phones phones3'],
+    ['pvideo','assets/abr2/gameplay.mp4','assets/abr2/gameplay.jpg'],
+    ['h','Meta game and social','Méta-jeu et social'],
+    ['ul',[['Sticker collections, albums and their rewards.','Les collections de stickers, l’album et leurs récompenses.'],['Sticker gifting and trading between friends.','Le don et l’échange de stickers entre amis.'],['Tournaments between players, with pool management.','Les tournois entre joueurs, avec la gestion des pools.'],['Facebook login in the game.','La connexion Facebook dans le jeu.'],['Menu screens, with Oh Bibi’s UI framework.','Des écrans de menus, avec le framework UI d’Oh Bibi.']]],
+    ['imgs',[['assets/abr2/album.jpg','Sticker album, by collection','Album de stickers, par collection'],['assets/abr2/stickers.jpg','A completed collection','Une collection complétée']],'phones'],
+    ['h','Playing it myself','Y jouer moi-même'],
+    ['p','I played the game myself for almost a year, until it closed, and reached 2nd place worldwide on the leaderboard.','J’ai joué au jeu moi-même pendant presque un an, jusqu’à sa fermeture, et j’ai atteint la 2e place mondiale du classement.'],
+    ['imgs',[['assets/abr2/leader.jpg','2nd in the world leaderboard','2e du classement mondial']],'phones'],
+  ]},
+  beast: { label:['Oh Bibi × Apple · 2022 – Feb 2024','Oh Bibi × Apple · 2022 – févr. 2024'], title:['B.E.A.S.T.','B.E.A.S.T.'], tags:['Unity','C#','Apple Arcade','iOS','tvOS','macOS','Nintendo Switch'],
+    m:[['Role','Rôle','Main developer: Apple and Switch systems, gameplay','Développeuse principale : systèmes Apple et Switch, gameplay'],['Engine','Moteur','Unity','Unity'],['Platform','Plateforme','Apple Arcade (iOS, tvOS, macOS) and Nintendo Switch','Apple Arcade (iOS, tvOS, macOS) et Nintendo Switch'],['Team','Équipe','About 15 people','Environ 15 personnes']], b:[
+    ['imgs',[['assets/beast/hero.jpg','','']]],
+    ['p','B.E.A.S.T. is a game developed by Oh Bibi for Apple, on Apple platforms (iOS, tvOS and macOS). It has been available on Apple Arcade since February 2, 2024, and also came out on Nintendo Switch. I was the main developer, with Unity (C#).','B.E.A.S.T. est un jeu développé par Oh Bibi pour Apple, sur les plateformes Apple (iOS, tvOS et macOS). Il est disponible sur Apple Arcade depuis le 2 février 2024, et il est aussi sorti sur Nintendo Switch. J’y étais développeuse principale, avec Unity (C#).'],
+    ['links',[['https://apps.apple.com/fr/app/beast-bio-exo-arena-suit-team/id1633451852','See B.E.A.S.T. on the App Store','Voir B.E.A.S.T. sur l’App Store'],['https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/BEAST-Bio-Exo-Arena-Suit-Team-2754190.html','See B.E.A.S.T. on the Nintendo eShop','Voir B.E.A.S.T. sur le Nintendo eShop'],['https://www.ohbibi.com/beast','Official game website','Site officiel du jeu']]],
+    ['imgs',[['assets/beast/map.jpg','One of the arenas, seen from above','Une des arènes, vue du dessus'],['assets/beast/mech.jpg','A BEAST, the suit that PETs summon','Un BEAST, l’armure invoquée par les PETs']]],
+    ['h','Networked gameplay','Gameplay en réseau'],
+    ['p','The code that synchronizes client and server, built with Photon Fusion. I developed spawn protection, damage indicators, projectile interpolation, the full integration of the characters (weapon, ability…), each character’s perks, and other elements.','Le code qui synchronise le client et le serveur. J’ai développé la protection au spawn, les indicateurs de dégâts, l’interpolation des projectiles, l’intégration complète des personnages (arme, capacité…), les perks de chaque personnage, et d’autres éléments.'],
+    ['imgs',[['assets/beast/beast-arena.jpg','In the arena','Dans l’arène'],['assets/beast/beast-menu.jpg','The arena menu','Le menu de l’arène']]],
+    ['h','Apple’s toolkit','Outils Apple'],
+    ['p','Apple-specific features: cloud save, leaderboard and achievements. I solved conflicts between online and offline saves, and handled the edge cases of cloud save on tvOS. A very formative experience: the Apple ecosystem is programmed very differently from Windows.','Les fonctionnalités propres à Apple : cloud save, leaderboard et achievements. J’ai résolu les conflits entre sauvegardes en ligne et hors ligne, et traité les cas particuliers du cloud save sur tvOS. Une expérience très formatrice : l’écosystème Apple se programme très différemment de Windows.'],
+    ['h','Nintendo Switch','Nintendo Switch'],
+    ['p','We also developed the Nintendo Switch version. I was the go-to developer for the Switch system: HUD customization, gyroscope, and more, all adapted to the console.','Nous avons aussi développé la version Nintendo Switch. J’étais la développeuse référente du système Switch : personnalisation du HUD, gyroscope, etc., le tout adapté à la console.'],
+    ['imgs',[['assets/beast/switch-play.jpg','B.E.A.S.T. on Nintendo Switch','B.E.A.S.T. sur Nintendo Switch'],['assets/beast/switch-menu.jpg','The game menu announcing the Switch release','Le menu du jeu annonçant la sortie sur Switch']]],
+    ['h','And more','Et aussi'],
+    ['p','I also worked on local features: mission system, limited-time events, MMR-based matchmaking, player level, part of the interface, etc.','J’ai aussi travaillé sur des fonctionnalités locales : système de missions, événements limités dans le temps, matchmaking basé sur le MMR, niveau du joueur, une partie de l’interface, etc.'],
+    ['h','Pégase for Best Mobile Game 2025','Pégase du meilleur jeu mobile 2025'],
+    ['p','B.E.A.S.T. won the Pégase for Best Mobile Game 2025. Here is the team on the evening of the ceremony.','B.E.A.S.T. a remporté le Pégase du meilleur jeu mobile 2025. Voici l’équipe le soir de la cérémonie.'],
+    ['imgs',[['assets/beast/pegase-team.jpg','The B.E.A.S.T. team at the Pégases ceremony','L’équipe de B.E.A.S.T. à la cérémonie des Pégases']]],
+    ['imgs',[['assets/beast/pegase.jpg','The Pégase trophy','Le trophée du Pégase']],'phones'],
+    ['h','Bonus','Bonus'],
+    ['p','A little drawing of Clyde, the main character of the game.','Un petit dessin de Clyde, le personnage principal du jeu.'],
+    ['imgs',[['assets/p/clyde.jpg','Clyde from B.E.A.S.T., March 2023','Clyde de B.E.A.S.T., mars 2023']]]
+  ]},
+  acreos: { label:['Acreos · 2021 – 2022','Acreos · 2021 – 2022'], title:['Real-time simulators','Simulateurs temps réel'], tags:['Unity','C#','Simulation'],
+    m:[['Role','Rôle','Main developer','Développeuse principale'],['Engine','Moteur','Unity','Unity'],['Team','Équipe','About 10 people','Environ 10 personnes']], b:[
+    ['imgs',[['assets/acreos-sim.jpg','The Acreos driving simulator','Le simulateur de conduite Acreos']]],
+    ['p','Game developer at Acreos, a French company specialized in machine simulators that mix real and virtual for a complete training. With Unity (C#), I programmed real-time simulation software, aimed in particular at driving-test candidates.','Développeuse chez Acreos, une entreprise française spécialisée dans les simulateurs de machines, qui mêlent réel et virtuel pour un enseignement complet. Avec Unity (C#), j’ai programmé des logiciels de simulation en temps réel, destinés notamment aux candidats à l’examen du permis.'],
+    ['h','Psycho-technical tests','Tests psychotechniques'],
+    ['p','My first project at Acreos was the creation of psycho-technical tests to be taken before driving a vehicle. The project gave birth to the new Acreos mascot, Patty. I also made a fan art of Patty.','Mon premier projet chez Acreos : la création de tests psychotechniques à passer avant de conduire un véhicule. Ce projet est à l’origine de la nouvelle mascotte d’Acreos, Patty. J’ai aussi réalisé un fanart de Patty.'],
+    ['links',[['https://www.youtube.com/watch?v=aI96T5J1YOQ&t=19s','Watch the project team interview (in French)','Voir l’interview de l’équipe projet (en français)']]],
+    ['imgs',[['assets/p/patty.jpg','Fan art of Patty','Fanart de Patty']]],
+    ['p','I was in charge of integrating some psycho-technical tests into a simulator, such as the coordination test: keep the circle in the target and press a pedal as soon as the shape of the circle changes.','J’étais chargée d’intégrer certains tests psychotechniques sur un simulateur, comme le test de coordination : garder le cercle dans la cible et appuyer sur une pédale dès que la forme du cercle change.'],
+    ['imgs',[['assets/p/coordination.jpg','Visual coordination test (extract from the video)','Test de coordination visuelle (extrait de la vidéo)']]],
+    ['p','I also integrated Patty, who appears in different forms and, throughout the exercises, takes care of tutorials, tips and more.','J’ai aussi intégré Patty, qui apparaît sous différentes formes et accompagne les exercices : tutoriels, conseils, etc.'],
+    ['imgs',[['assets/p/reflex.jpg','Patty warning the player in the reflex test','Patty qui prévient le joueur dans le test de réflexes']]],
+    ['h','Driving simulator','Simulateur de conduite'],
+    ['p','I then joined the team of the driving simulator for the driving test. We worked with Ornikar and Codes Rousseau.','J’ai ensuite rejoint l’équipe du simulateur de conduite pour l’examen du permis. Nous avons travaillé avec Ornikar et Codes Rousseau.'],
+    ['links',[['https://www.youtube.com/watch?v=wbscBidmDJ4','Watch the Codes Rousseau video (in French)','Voir la vidéo de Codes Rousseau (en français)'],['https://pro.codesrousseau.fr/nos-simulateurs/notre-simulateur-voiture/','Read the article (in French)','Lire l’article (en français)']]],
+    ['imgs',[['assets/acreos-car.jpg','View from inside the simulator','Vue depuis l’intérieur du simulateur']]],
+    ['p','The purpose of a car simulator is to train in real conditions without risking a real accident. The environment is as realistic as possible. We integrated different weather conditions, different environments (countryside, city and fast lanes), different possible dangers, and so on.','Un simulateur de voiture permet de s’entraîner en conditions réelles sans risquer d’accident. L’environnement est le plus réaliste possible. Nous avons intégré différentes conditions météo, différents environnements (campagne, ville et voies rapides), différents dangers possibles, etc.'],
+    ['p','On this project I took care of several features in some exercises, in particular the rain and the dynamic wiping of the windshield by the wipers. I also coded settings for dangers in the different exercises:','Sur ce projet, je me suis occupée de plusieurs fonctionnalités dans certains exercices, notamment la pluie et l’essuyage dynamique du pare-brise par les essuie-glaces. J’ai aussi codé le paramétrage de dangers dans les différents exercices :'],
+    ['ul',[['door opening of a car parked on the side','ouverture de portière d’une voiture garée sur le côté'],['pedestrian crossing','traversée de piéton'],['deer crossing in the countryside','traversée de cerf à la campagne'],['train crossing','passage de train'],['balloon on the road','ballon sur la route'],['notification similar to a smartphone one, to distract the driver','notification type smartphone pour distraire le conducteur']]],
+    ['p','The goal is to make drivers aware of all the dangers they could meet in real life.','Le but est de sensibiliser le conducteur à tous les dangers qu’il pourrait rencontrer dans la vraie vie.'],
+    ['p','Here are some loading images of the project, which are real images from our simulator.','Voici quelques images de chargement du projet, ce sont de vraies images de notre simulateur.'],
+    ['imgs',[['assets/p/loading1.jpg','',''],['assets/p/loading2.jpg','','']]]
+  ]},
+  monplein: { label:['Personal · July 2026','Perso · juillet 2026'], title:['Mon Plein','Mon Plein'], tags:['Android','Google Play',['Personal app','Application perso']], b:[
+    ['p','Mon Plein is a personal app published on Google Play in July 2026. It tracks the fuel budget, the real consumption and the maintenance of a vehicle, whether it is dual-fuel (LPG and petrol) or not.','Mon Plein est une application personnelle publiée sur Google Play en juillet 2026. Elle suit le budget carburant, la consommation réelle et l’entretien d’un véhicule, qu’il soit bicarburation (GPL et essence) ou non.'],
+    ['h','Features','Fonctionnalités'],
+    ['ul',[['Separate tracking of LPG and petrol (SP95, SP98, E85).','Suivi séparé du GPL et de l’essence (SP95, SP98, E85).'],['Consumption in L/100 km, even with trip meter resets.','Consommation en L/100 km, même avec les remises à zéro du compteur journalier.']]],
+    ['imgs',[['assets/mp/s1.jpg','Fuel log with consumption per fill-up','Suivi des pleins, avec la consommation de chaque plein']],'phones'],
+    ['ul',[['Pre-filled entry by scanning the dashboard, the pump or the receipt.','Saisie pré-remplie en scannant le tableau de bord, la pompe ou le ticket.']]],
+    ['imgs',[['assets/mp/s2.jpg','Adding a fill-up','Ajout d’un plein']],'phones'],
+    ['ul',[['Charts for consumption, budget breakdown and fuel price history.','Graphiques de consommation, de répartition du budget et d’historique des prix.'],['LPG savings calculator compared with 100% petrol.','Calculateur d’économies GPL par rapport à du 100 % essence.']]],
+    ['imgs',[['assets/mp/s3.jpg','Statistics','Statistiques']],'phones'],
+    ['ul',[['Maintenance log: services, repairs and invoices, with photos.','Carnet d’entretien : révisions, réparations et factures, avec photos.']]],
+    ['imgs',[['assets/mp/s4.jpg','Maintenance log','Carnet d’entretien']],'phones'],
+    ['ul',[['CSV or JSON export and backup. Data stays on the phone.','Export et sauvegarde en CSV ou JSON. Les données restent sur le téléphone.']]],
+    ['links',[['https://play.google.com/store/apps/details?id=com.EloDraw.Monplein','Open on Google Play','Voir sur Google Play']]]
+  ]},
+  playstore: { label:['Personal · June 2022 · 2 months','Perso · juin 2022 · 2 mois'], title:['Puissance 4 Arcade','Puissance 4 Arcade'], tags:['Unity','C#','Mobile','Minimax'], b:[
+    ['imgs',[['assets/playstore.jpg','','']]],
+    ['p','I decided to create a Connect Four mobile game on the Play Store, to gain hands-on experience in mobile gaming. I built it on my own, in my free time, and I am thrilled with the outcome. The AI has three difficulty levels, thanks to the minimax algorithm.','J’ai décidé de créer un Puissance 4 sur mobile pour le Play Store, afin d’acquérir une expérience concrète du jeu mobile. Je l’ai conçu seule, sur mon temps libre, et je suis ravie du résultat. L’IA a trois niveaux de difficulté, grâce à l’algorithme minimax.'],
+    ['p','Connect Four is a popular strategy board game where the goal is to align four tokens of the same color horizontally, vertically or diagonally. I created an original version with special-effect tokens that let you destroy, reverse colors and more.','Le Puissance 4 est un jeu de stratégie populaire dont le but est d’aligner quatre jetons de la même couleur à l’horizontale, à la verticale ou en diagonale. J’ai créé une version originale avec des jetons à effets spéciaux qui permettent de détruire, d’inverser les couleurs, etc.'],
+    ['p','Coding this game was a great experience and I learned a lot about publishing bundles on the store.','Coder ce jeu a été une super expérience, j’ai beaucoup appris sur la publication de bundles sur le store.'],
+    ['links',[['https://play.google.com/store/apps/details?id=com.EloDraw.Puissance4','Open on Google Play','Voir sur Google Play'],['https://www.youtube.com/watch?v=YZwJoxgNLxM','Watch the game video','Voir la vidéo du jeu']]]
+  ]},
+  naval: { label:['Naval Group · 2018 – 2021','Naval Group · 2018 – 2021'], title:['Software engineer, apprenticeship','Ingénieure logiciel en alternance'], tags:['Java','JavaFX','Modelio','UML'], b:[
+    ['p','Three years of apprenticeship at Naval Group, in Bagneux, a major French defense group specialized in ships and naval defense systems.','Trois ans en alternance chez Naval Group, à Bagneux, un grand groupe français de défense spécialisé dans les navires et systèmes de défense navale.'],
+    ['ul',[['Development of software with a graphical interface for the combat management system (Java and JavaFX)','Développement de logiciels avec interface graphique pour le système de gestion de combat (Java et JavaFX)'],['Creation of a Modelio module to make UML modeling of specific components easier (Java)','Création d’un module Modelio pour faciliter la modélisation UML de composants spécifiques (Java)'],['Maintenance website for equipment','Site web de maintenance des équipements']]],
+    ['p','Everything I did at the company is confidential, so there are no screenshots or photos of these projects.','Tout ce que j’ai fait dans l’entreprise est confidentiel : il n’y a donc ni captures d’écran ni photos de ces projets.']
+  ]},
+};
+const pm = document.getElementById('pm'), pmbody = document.getElementById('pmbody');
+let pmCur = null, pmOpener = null;
+// Crée un élément avec du texte
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+// Construit la fiche d'un projet dans la langue courante
+function renderProject() {
+  const P = PROJ[pmCur], L = lang === 'fr' ? 1 : 0;
+  pmbody.innerHTML = '';
+  pmbody.appendChild(el('span', 'label', P.label[L]));
+  const h = el('h2', '', P.title[L]); h.id = 'pmt'; pmbody.appendChild(h);
+  const tg = el('div', 'tags'); P.tags.forEach(x => tg.appendChild(el('span', 'chip', Array.isArray(x) ? x[lang === 'fr' ? 1 : 0] : x))); pmbody.appendChild(tg);
+  if (P.m) { const mt = el('div', 'pmeta'); P.m.forEach(r => { const d = el('div'); d.appendChild(el('span', '', r[L])); d.appendChild(el('b', '', r[2 + L])); mt.appendChild(d); }); pmbody.appendChild(mt); }
+  P.b.forEach(b => {
+    const k = b[0];
+    if (k === 'p') pmbody.appendChild(el('p', '', b[1 + L]));
+    else if (k === 'h') pmbody.appendChild(el('h3', 'pmh', b[1 + L]));
+    else if (k === 'ul') { const u = el('ul'); b[1].forEach(x => u.appendChild(el('li', '', x[L]))); pmbody.appendChild(u); }
+    else if (k === 'links') { const d = el('div', 'pmlinks'); b[1].forEach(x => { const a = el('a', 'btn alt sm', x[1 + L]); a.href = x[0]; d.appendChild(a); }); pmbody.appendChild(d); }
+    else if (k === 'pvideo') {
+      const v = document.createElement('video'); v.controls = true; v.preload = 'none'; v.playsInline = true; v.className = 'portrait'; v.poster = b[2]; v.src = b[1];
+      pmbody.appendChild(v);
+    } else if (k === 'video') {
+      const v = document.createElement('video'); v.controls = true; v.preload = 'none'; v.playsInline = true; v.poster = b[2]; v.src = b[1];
+      pmbody.appendChild(v); pmbody.appendChild(el('p', 'vnote', t('vidNote')));
+    } else if (k === 'imgs') {
+      const d = el('div', 'pmimgs' + (b[2] ? ' ' + b[2] : ''));
+      b[1].forEach(x => { const f = el('figure'); const i = new Image(); i.src = x[0]; i.alt = x[1 + L] || P.title[L]; i.loading = 'lazy'; f.appendChild(i); if (x[1 + L]) f.appendChild(el('figcaption', '', x[1 + L])); d.appendChild(f); });
+      pmbody.appendChild(d);
+    }
+  });
+}
+function openProject(id, opener) {
+  pmCur = id; pmOpener = opener; renderProject();
+  pm.hidden = false; pm.scrollTop = 0; document.body.style.overflow = 'hidden';
+  document.getElementById('pmx').focus();
+}
+function closeProject() {
+  pm.hidden = true; pmCur = null; document.body.style.overflow = '';
+  pmbody.querySelectorAll('video').forEach(v => v.pause());
+  if (pmOpener) pmOpener.focus({ preventScroll: true });
+}
+document.querySelectorAll('.more').forEach(b => b.onclick = () => openProject(b.dataset.p, b));
+document.getElementById('pmx').onclick = closeProject;
+pm.addEventListener('click', e => { if (e.target === pm) closeProject(); });
+document.addEventListener('keydown', e => { if (!pm.hidden && e.key === 'Escape' && lb.hidden) closeProject(); });
+
+/* ---------- Langue ---------- */
+// Applique la langue à tous les textes marqués
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = I[lang][e.dataset.i]; });
+  document.querySelectorAll('[data-cv]').forEach(a => { a.href = lang === 'fr' ? 'assets/CV-Elodie-Parisot.pdf' : 'assets/CV-Elodie-Parisot-EN.pdf'; });
+  document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', I[lang][e.dataset.al]));
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  refresh();
+  if (!lb.hidden) showLB();
+  if (pmCur) renderProject();
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; applyLang(); });
+applyLang();
+
+/* ---------- Runner de progression ---------- */
+(function () {
+  const nav = document.querySelector('nav'); if (!nav) return;
+  const rt = document.createElement('div'); rt.className = 'rt'; rt.setAttribute('aria-hidden', 'true');
+  const kb = ['fraise', 'citron', 'raisin', 'pomme', 'pasteque'].map(n => 'assets/kb-' + n + '.png'); // un Kirby par section
+  kb.forEach(u => { new Image().src = u; });
+  rt.innerHTML = '<div class="rt-fill"></div><div class="rt-run"><img src="' + kb[0] + '" alt="" height="30"></div>';
+  nav.appendChild(rt);
+  const fill = rt.querySelector('.rt-fill'), run = rt.querySelector('.rt-run'), img = run.querySelector('img');
+  const cols = ['#E2455F', '#F2A33A', '#4C8DF6', '#3DBE8B']; // couleur par section
+  const ids = ['work', 'about', 'beyond', 'contact'], flags = [];
+  ids.forEach(id => { const f = document.createElement('div'); f.className = 'rt-flag'; rt.appendChild(f); flags.push({ id, f }); });
+  let last = 0, timer = null;
+  // Place les drapeaux selon la position de chaque section
+  function layout() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    flags.forEach(x => { const e = document.getElementById(x.id); x.r = e && max > 0 ? Math.min(1, Math.max(0, (e.getBoundingClientRect().top + scrollY - 70) / max)) : 0; x.f.style.left = (x.r * 100) + '%'; });
+    update();
+  }
+  // Met à jour la position et l'animation du runner
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    fill.style.width = (p * 100) + '%'; run.style.left = (22 + p * (rt.clientWidth - 44)) + 'px'; // reste dans l'écran
+    last = scrollY;
+    let n = 0;
+    flags.forEach(x => { const on = p >= x.r - 0.001; if (on) n++; if (on && !x.f.classList.contains('on')) { run.classList.remove('eat'); void run.offsetWidth; run.classList.add('eat'); } x.f.classList.toggle('on', on); });
+    rt.style.setProperty('--rc', cols[Math.min(n, 3)]);
+    if (img.dataset.n !== String(n)) { img.dataset.n = n; img.src = kb[Math.min(n, 4)]; } // Kirby de la section
+  }
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', layout); addEventListener('load', layout);
+  layout();
+  // Notes de piano : apparition à l'écran
+  const st = document.querySelector('.staff');
+  if (st) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { st.classList.add('in'); o.disconnect(); } }), { threshold: 0.3 }).observe(st);
+})();
+
+/* ---------- Recherche globale ---------- */
+(function () {
+  // Index : [titre EN, titre FR, mots-clés, type, cible]
+  const X = [
+    ['Angry Birds Rush', 'Angry Birds Rush', 'runner rovio unity c# mobile tournoi tournament stickers collection afunc anti-cheat triche ab test mastermind oh bibi', 'p', 'angry'],
+    ['B.E.A.S.T.', 'B.E.A.S.T.', 'apple arcade nintendo switch pegase pégase ios tvos macos cloud save leaderboard achievements unity oh bibi', 'p', 'beast'],
+    ['Mon Plein', 'Mon Plein', 'android google play carburant fuel gpl lpg budget consommation application app', 'p', 'monplein'],
+    ['Real-time simulators (Acreos)', 'Simulateurs temps réel (Acreos)', 'acreos permis driving test voiture car camion truck unity simulation psychotechnique', 'p', 'acreos'],
+    ['Puissance 4 (Connect Four)', 'Puissance 4', 'connect four google play minimax ia ai mobile unity', 'p', 'playstore'],
+    ['Naval Group', 'Naval Group', 'java javafx modelio uml alternance apprenticeship defense défense', 'p', 'naval'],
+    ['Hand-controlled Connect Four', 'Puissance 4 contrôlé par la main', 'orbbec astra camera école school pc', 's', '#work'],
+    ['Ant Game Simulation', 'Simulation de fourmis', 'fourmis ants réalité augmentée augmented reality ar école school smartphone', 's', '#work'],
+    ['The Hunt', 'The Hunt', 'premier jeu first game unity école school particules', 's', '#work'],
+    ['Public transport app', 'Application de transports', 'transports métro metro rer android java école school', 's', '#work'],
+    ['Mini-games at OsloMet', 'Mini-jeux à OsloMet', 'norvège norway oslo python qt summer school lost man terra branford', 's', '#work'],
+    ['Projects', 'Projets', 'work travaux jeux games', 's', '#work'],
+    ['About me', 'À propos', 'experience expérience parcours cv ingénieure engineer oh bibi acreos naval', 's', '#about'],
+    ['Toolbox', 'Boîte à outils', 'outils tools unity c# java python git svn plastic jira trello confluence notion canva filmora miro jenkins sonar sql php html css qt android studio chatgpt claude gemini procreate medibang vsdc modelio', 't', '#about'],
+    ['Beyond code', 'Au-delà du code', 'hobbies loisirs', 's', '#beyond'],
+    ['Drawings', 'Dessins', 'dessin draw art marvel kirby nintendo clash royale brawl stars supercell feutres markers', 'd', '#drawings'],
+    ['Book', 'Livre', 'feutres alcool alcohol markers guide paysages landscapes octobre 2026 auteure author', 's', '#book'],
+    ['Community', 'Communauté', 'youtube elodraw géant beaux-arts blog articles partenaire partner supercell creator créatrice officiel official ashtax chadessin abonnés subscribers modération moderation', 's', '#community'],
+    ['Piano', 'Piano', 'beethoven schumann musique music', 's', '#piano'],
+    ['Contact', 'Contact', 'email mail écrire write', 's', '#contact']
+  ];
+  const sr = document.getElementById('sr'), inp = document.getElementById('srin'), ul = document.getElementById('srl'), hint = document.getElementById('srh');
+  let cur = [], pos = 0, opener = null;
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const LBL = { p: 'sProj', s: 'sSec', t: 'sTool', d: 'sDraw' };
+  // Affiche la liste filtrée
+  function render() {
+    const q = norm(inp.value).split(/\s+/).filter(Boolean);
+    const i = lang === 'fr' ? 1 : 0;
+    cur = X.filter(x => { const h = norm(x[0] + ' ' + x[1] + ' ' + x[2]); return q.every(w => h.includes(w)); });
+    if (!q.length) cur = X.slice(0, 8);
+    pos = 0;
+    ul.innerHTML = cur.length ? cur.map((x, k) => '<li role="option" data-k="' + k + '"' + (k === 0 ? ' class="on"' : '') + '><b>' + x[i] + '</b><small>' + t(LBL[x[3]]) + '</small></li>').join('') : '<li class="none">' + t('sEmpty') + '</li>';
+  }
+  function mark() { [...ul.children].forEach((li, k) => li.classList.toggle('on', k === pos)); const e = ul.children[pos]; if (e) e.scrollIntoView({ block: 'nearest' }); }
+  function open() { opener = document.activeElement; inp.placeholder = t('sPh'); hint.textContent = t('sHint'); inp.value = ''; sr.hidden = false; render(); document.body.style.overflow = 'hidden'; inp.focus(); }
+  function close() { sr.hidden = true; document.body.style.overflow = ''; if (opener && opener.focus) opener.focus(); }
+  // Va vers le résultat choisi
+  function go(x) {
+    close();
+    if (x[3] === 'p') { openProject(x[4], null); return; }
+    const e = document.querySelector(x[4]); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('sbtn').addEventListener('click', open);
+  inp.addEventListener('input', render);
+  ul.addEventListener('click', e => { const li = e.target.closest('li[data-k]'); if (li) go(cur[+li.dataset.k]); });
+  sr.addEventListener('mousedown', e => { if (e.target === sr) close(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sr.hidden ? open() : close(); return; }
+    if (sr.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); pos = Math.min(cur.length - 1, pos + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pos = Math.max(0, pos - 1); mark(); }
+    else if (e.key === 'Enter' && cur[pos]) { e.preventDefault(); go(cur[pos]); }
+  });
+})();
+
+/* ---------- Animations d'apparition ---------- */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  const sel = '#work h2,#work .lead,#work h3,.featured,.card,.mini,#about h2,#about .lead,.xp,.fact,.stat,.pt-c,.ac,.shots figure,#beyond h2,#beyond .lead,.beyond>*,#book h2,#contact h2';
+  const els = [...document.querySelectorAll(sel)].filter(e => !e.closest('.pm,.sr,.lb'));
+  const idx = new Map();
+  els.forEach(e => { const k = (idx.get(e.parentNode) || 0); idx.set(e.parentNode, k + 1); e.classList.add('rv'); e.style.transitionDelay = Math.min(k, 5) * 80 + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = ''; }, 1200); } }), { threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+  // Compteur des chiffres de la communauté
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const b = e.target, m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+    const n = +m[1], suf = m[2], t0 = performance.now();
+    (function tick(t) { const p = Math.min(1, (t - t0) / 1100), v = Math.round(n * (1 - Math.pow(1 - p, 3))); b.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); })(t0);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.stats.three .stat b').forEach(b => cio.observe(b));
+})();
+</script>
+</body>
+</html>

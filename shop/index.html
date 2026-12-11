@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique ELODRAW · Elodie Parisot</title>
+<meta name="description" content="Imprimés de mes dessins (A4 et A5) sur papier de qualité, paiement par PayPal, livraison offerte.">
+<link rel="canonical" href="https://elodieparisot.fr/shop/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0B0D;--bg:#F5F4F2;--paper:#fff;--ink:#16151A;--muted:#6A6872;--line:#E3E1DC;--accent:#E2455F;
+--f-display:'Instrument Serif',Georgia,serif;--f-body:'Hanken Grotesk',system-ui,sans-serif;--r:16px;color-scheme:light}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1{font:400 clamp(3rem,6vw,4.6rem)/1.02 var(--f-display);letter-spacing:-.015em}
+h3{font:600 1.05rem/1.3 var(--f-body)}a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font:600 .95rem var(--f-body);text-decoration:none;border-radius:999px;padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}.btn.sm{padding:8px 16px;font-size:.86rem}
+nav{background:var(--black);color:#fff;border-bottom:1px solid #222}
+.nav-in{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px 24px;max-width:1080px;margin:0 auto}
+.brand{margin-right:auto;text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font:400 1.6rem var(--f-display)}.brand span{font-size:.85rem;color:#9C9AA4}
+.links{display:flex;gap:6px 26px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;color:#B9B7C0}.links a:hover,.links a[aria-current]{color:#fff}
+header.hero{background:var(--black);color:#fff;padding:40px 0 40px}
+.eyebrow{font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9C9AA4;margin-bottom:12px}
+.lead{max-width:64ch;color:#C9C7D0;margin-top:18px;font-size:1.08rem}
+.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+.info{border:1px solid #2B2A32;border-radius:var(--r);padding:12px 16px;color:#C9C7D0;font-size:.9rem;line-height:1.45}
+.info b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.note{margin-top:14px;font-size:.92rem;color:#9C9AA4}.note a{color:#fff}
+.filtres{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 22px}
+.filtre{font:500 .9rem var(--f-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.filtre:hover{border-color:var(--ink)}.filtre[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grille{column-width:250px;column-gap:22px;padding-bottom:80px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;break-inside:avoid;margin:0 0 22px}
+.pics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#EFEDE8;overflow:hidden}
+.pics img{width:100%;height:auto;transition:transform .25s}
+.pics.n1{grid-template-columns:1fr}.pics.n3 img:first-child,.pics.n2 img:first-child{grid-column:1/-1}
+.pics:hover img{transform:scale(1.02)}
+.badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font:600 .75rem var(--f-body);border-radius:999px;padding:3px 11px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.desc{font-size:.88rem;color:var(--muted)}
+.foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:600 1.2rem var(--f-body)}
+.vide{display:none;padding:40px 0;color:var(--muted)}
+footer{background:var(--black);color:#8C8A94;font-size:.88rem;padding:26px 0}
+footer .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#B9B7C0}
+@media(max-width:700px){.brand span{display:none}.grille{column-width:200px;column-gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <a class="brand" href="../index.html"><b>Elodie Parisot</b><span>Portfolio</span></a>
+  <div class="links"><a href="../index.html">Portfolio</a><a href="../index.html#drawings">Dessins</a><a href="index.html" aria-current="page">Boutique</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Mes dessins en imprimés</p>
+  <h1>Boutique ELODRAW</h1>
+  <p class="lead">Vous trouverez ici les imprimés de mes dessins. Il y a aussi des packs et des imprimés aléatoires, pour tous les prix. Les imprimés sont en format A4 ou A5 (précisé), entre 220 et 280 g/m² sur un papier de très bonne qualité.</p>
+  <div class="infos">
+    <div class="info"><b>Paiement</b>Uniquement par PayPal.</div>
+    <div class="info"><b>Livraison</b>3 à 5 jours en moyenne, frais de port gratuits quel que soit le montant.</div>
+    <div class="info"><b>Pour acheter</b>Cliquez sur l’image ou sur « Acheter avec PayPal » pour être redirigé vers le paiement.</div>
+  </div>
+  <p class="note">Les articles en rupture de stock peuvent encore être achetés, mais la livraison peut prendre jusqu’à 2 semaines.</p>
+</div></header>
+<main class="wrap">
+  <div class="filtres" role="group" aria-label="Catégories"><button type="button" class="filtre" data-r="all" aria-pressed="true">Tout (44)</button><button type="button" class="filtre" data-r="1-imprime-format-a4" aria-pressed="false">1 imprimé A4 (32)</button><button type="button" class="filtre" data-r="3-a-5-imprimes-format-a4" aria-pressed="false">3 à 5 imprimés A4 (4)</button><button type="button" class="filtre" data-r="pack-imprimes-format-a4" aria-pressed="false">Packs A4 (5)</button><button type="button" class="filtre" data-r="imprimes-format-a5" aria-pressed="false">Format A5 (3)</button></div>
+  <section class="grille">
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/VR78TQQC88RCS" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby × Pokémon"><img src="images/kirbypokemon-1.jpg" alt="Kirby × Pokémon" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby × Pokémon</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/VR78TQQC88RCS" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/B8FWJAS6DU6UQ" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Iron Man"><img src="images/ironman-1.jpg" alt="Iron Man" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Iron Man</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/B8FWJAS6DU6UQ" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/UHJY5ATNDMXCL" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Ant-Man"><img src="images/antman-1.jpg" alt="Ant-Man" width="566" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Ant-Man</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/UHJY5ATNDMXCL" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/LFU6RCJGMV29S" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Buzz l&#x27;Éclair"><img src="images/buzz-3-1024x803.jpg" alt="Buzz l&#x27;Éclair" width="768" height="602" loading="lazy"></a>
+  <div class="body">
+    <h3>Buzz l&#x27;Éclair</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/LFU6RCJGMV29S" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/D6G8W26KA9U46" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Golem (Clash Royale)"><img src="images/golemcr-1.jpg" alt="Golem (Clash Royale)" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Golem (Clash Royale)</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/D6G8W26KA9U46" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/W2DLZVW4CYZEN" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby × L’Attaque des Titans"><img src="images/kirbysnk-1.jpg" alt="Kirby × L’Attaque des Titans" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby × L’Attaque des Titans</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/W2DLZVW4CYZEN" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/HQA932DVR7KEE" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mario &amp; Kirby"><img src="images/mariokirby-1-1024x804.jpg" alt="Mario &amp; Kirby" width="768" height="603" loading="lazy"></a>
+  <div class="body">
+    <h3>Mario &amp; Kirby</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/HQA932DVR7KEE" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/L7WQDHT7JKCX4" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Ponyo"><img src="images/ponyo-1.jpg" alt="Ponyo" width="590" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Ponyo</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/L7WQDHT7JKCX4" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/LXTV9F7UYS85L" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Poster"><img src="images/poster-1.jpg" alt="Poster" width="566" height="450" loading="lazy"><span class="badge">Rupture de stock</span></a>
+  <div class="body">
+    <h3>Poster</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/LXTV9F7UYS85L" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/5U6ABWBCT6KW4" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Jungle"><img src="images/jungle-1.jpg" alt="Jungle" width="604" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Jungle</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/5U6ABWBCT6KW4" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/TZ3SRMALWZ6UW" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Le Chat Potté"><img src="images/chatpotté-1024x813.jpg" alt="Le Chat Potté" width="768" height="610" loading="lazy"></a>
+  <div class="body">
+    <h3>Le Chat Potté</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/TZ3SRMALWZ6UW" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/P9LTGNR3J28UW" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kakashi"><img src="images/kakashi-1.jpg" alt="Kakashi" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Kakashi</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/P9LTGNR3J28UW" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/H9UTWBDNG7GDS" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Deadpool"><img src="images/deadpool-1.jpg" alt="Deadpool" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Deadpool</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/H9UTWBDNG7GDS" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/RHRZS3NFMWGEG" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Brawl Stars, Noël"><img src="images/brawlstarsnoel-1.jpg" alt="Brawl Stars, Noël" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Brawl Stars, Noël</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/RHRZS3NFMWGEG" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/PEMJLU8GWVLKL" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Deathstroke &amp; Batman"><img src="images/deathstrokebatman-1.jpg" alt="Deathstroke &amp; Batman" width="589" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Deathstroke &amp; Batman</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/PEMJLU8GWVLKL" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/YSGP7KFHHSLJE" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby Dream Buffet"><img src="images/kirbydreambuffet-1.jpg" alt="Kirby Dream Buffet" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby Dream Buffet</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/YSGP7KFHHSLJE" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/N79AWDUUGT8PW" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mercr"><img src="images/mercr-1.jpg" alt="Mercr" width="584" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Mercr</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/N79AWDUUGT8PW" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/SDSA4J6CJAKS4" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mini P.E.K.K.A (Clash Royale)"><img src="images/minipekka-1-1024x823.jpg" alt="Mini P.E.K.K.A (Clash Royale)" width="768" height="617" loading="lazy"></a>
+  <div class="body">
+    <h3>Mini P.E.K.K.A (Clash Royale)</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/SDSA4J6CJAKS4" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/4CLD3DLBRSVNS" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Smaug"><img src="images/smaug.jpg" alt="Smaug" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Smaug</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/4CLD3DLBRSVNS" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/MH8FFR2MYKV4Q" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Imprimé aléatoire"><img src="images/3imprimes-1.jpg" alt="Imprimé aléatoire" width="359" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Imprimé aléatoire</h3>
+    <div class="foot"><span class="price">8 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/MH8FFR2MYKV4Q" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/Z5FZUMAA83G92" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mario Kart"><img src="images/mkt-1024x1014.jpg" alt="Mario Kart" width="768" height="761" loading="lazy"></a>
+  <div class="body">
+    <h3>Mario Kart</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/Z5FZUMAA83G92" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/B7SU6QMXK2DVN" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Le Tombeau des lucioles"><img src="images/tombeaulucioles-1.jpg" alt="Le Tombeau des lucioles" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Le Tombeau des lucioles</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/B7SU6QMXK2DVN" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/KRCNLXMP2LZGU" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Spider-Man rétro"><img src="images/spidermanretro-1.jpg" alt="Spider-Man rétro" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Spider-Man rétro</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/KRCNLXMP2LZGU" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/2S5ANXYTSNRR8" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Clash Royale, Noël"><img src="images/clashroyalenoel-1.jpg" alt="Clash Royale, Noël" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Clash Royale, Noël</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/2S5ANXYTSNRR8" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/CQZ39T5QX2D6W" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Fantôme royal (Clash Royale)"><img src="images/fantomecr-1.jpg" alt="Fantôme royal (Clash Royale)" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Fantôme royal (Clash Royale)</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/CQZ39T5QX2D6W" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/GVREFF4PZGY62" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby Brawl Stars"><img src="images/kirbybs-1-1024x842.jpg" alt="Kirby Brawl Stars" width="768" height="632" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby Brawl Stars</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/GVREFF4PZGY62" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/JKXHG3AMLX24W" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby Clash Royale"><img src="images/kirbycr-1-1024x829.jpg" alt="Kirby Clash Royale" width="768" height="622" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby Clash Royale</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/JKXHG3AMLX24W" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/Y9CVV7VMVCAFU" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Kirby et le monde oublié"><img src="images/kirbymondeoublie-1-1024x895.jpg" alt="Kirby et le monde oublié" width="768" height="671" loading="lazy"></a>
+  <div class="body">
+    <h3>Kirby et le monde oublié</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/Y9CVV7VMVCAFU" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/HKVGEXZCBM5LW" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mysterio"><img src="images/mysterio-1.jpg" alt="Mysterio" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Mysterio</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/HKVGEXZCBM5LW" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/EAHPJGAWSNFWJ" target="_blank" rel="noopener noreferrer" aria-label="Acheter : P.E.K.K.A (Clash Royale)"><img src="images/pekkaCR-1.jpg" alt="P.E.K.K.A (Clash Royale)" width="537" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>P.E.K.K.A (Clash Royale)</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/EAHPJGAWSNFWJ" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/QS7Z9ZSTNDY8U" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Spider-Man No Way Home"><img src="images/spidermannowayhome-1.jpg" alt="Spider-Man No Way Home" width="590" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Spider-Man No Way Home</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/QS7Z9ZSTNDY8U" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="1-imprime-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/PE8UQSLVJHB2Q" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Mario Bros"><img src="images/mariobros-1024x891.jpg" alt="Mario Bros" width="768" height="668" loading="lazy"></a>
+  <div class="body">
+    <h3>Mario Bros</h3>
+    <div class="foot"><span class="price">11 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/PE8UQSLVJHB2Q" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="3-a-5-imprimes-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/RN8B7KRBA64EE" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 3 imprimés au choix"><img src="images/3imprimes-2.jpg" alt="3 imprimés au choix" width="359" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>3 imprimés au choix</h3><p class="desc">Écris-moi à <a href="mailto:elodrawyt@gmail.com">elodrawyt@gmail.com</a> après paiement pour m’indiquer les imprimés choisis.</p>
+    <div class="foot"><span class="price">25 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/RN8B7KRBA64EE" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="3-a-5-imprimes-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/JJBYXBDBQ7HQY" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Inktober 2021 (6 imprimés)"><img src="images/inktober-1.jpg" alt="Inktober 2021 (6 imprimés)" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Inktober 2021 (6 imprimés)</h3>
+    <div class="foot"><span class="price">25 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/JJBYXBDBQ7HQY" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="3-a-5-imprimes-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/AERHYVY9GPLHL" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 3 imprimés aléatoires"><img src="images/3imprimes-3.jpg" alt="3 imprimés aléatoires" width="359" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>3 imprimés aléatoires</h3>
+    <div class="foot"><span class="price">17 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/AERHYVY9GPLHL" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="3-a-5-imprimes-format-a4">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/5R2EE7XFVPTEU" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 5 imprimés au choix"><img src="images/3imprimes-4.jpg" alt="5 imprimés au choix" width="359" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>5 imprimés au choix</h3><p class="desc">Écris-moi à <a href="mailto:elodrawyt@gmail.com">elodrawyt@gmail.com</a> après paiement pour m’indiquer les imprimés choisis.</p>
+    <div class="foot"><span class="price">40 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/5R2EE7XFVPTEU" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card pack" data-r="pack-imprimes-format-a4">
+  <a class="pics n3" href="https://www.paypal.com/instantcommerce/checkout/2CJ2L84ZDQ53G" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Pack Kirby"><img src="images/kirbymondeoublie-2-1024x895.jpg" alt="Pack Kirby" width="768" height="671" loading="lazy"><img src="images/kirbydreambuffet-2.jpg" alt="Pack Kirby" width="338" height="450" loading="lazy"><img src="images/mariokirby-2-1024x804.jpg" alt="Pack Kirby" width="768" height="603" loading="lazy"></a>
+  <div class="body">
+    <h3>Pack Kirby</h3><p class="desc">Pack de plusieurs imprimés A4</p>
+    <div class="foot"><span class="price">20 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/2CJ2L84ZDQ53G" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card pack" data-r="pack-imprimes-format-a4">
+  <a class="pics n3" href="https://www.paypal.com/instantcommerce/checkout/SKTVXESFKUZ8Y" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Pack Marvel"><img src="images/ironman-2.jpg" alt="Pack Marvel" width="600" height="450" loading="lazy"><img src="images/deadpool-2.jpg" alt="Pack Marvel" width="338" height="450" loading="lazy"><img src="images/spidermanretro-2.jpg" alt="Pack Marvel" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Pack Marvel</h3><p class="desc">Pack de plusieurs imprimés A4</p>
+    <div class="foot"><span class="price">20 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/SKTVXESFKUZ8Y" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card pack" data-r="pack-imprimes-format-a4">
+  <a class="pics n2" href="https://www.paypal.com/instantcommerce/checkout/N79LLWE3HBL3L" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Pack Miyazaki"><img src="images/ponyo-2.jpg" alt="Pack Miyazaki" width="590" height="450" loading="lazy"><img src="images/tombeaulucioles-2.jpg" alt="Pack Miyazaki" width="338" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Pack Miyazaki</h3><p class="desc">Pack de plusieurs imprimés A4</p>
+    <div class="foot"><span class="price">15 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/N79LLWE3HBL3L" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card pack" data-r="pack-imprimes-format-a4">
+  <a class="pics n3" href="https://www.paypal.com/instantcommerce/checkout/JD3WFE9JRKDSY" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Pack Clash Royale"><img src="images/pekkaCR-2.jpg" alt="Pack Clash Royale" width="537" height="450" loading="lazy"><img src="images/golemcr-2.jpg" alt="Pack Clash Royale" width="338" height="450" loading="lazy"><img src="images/fantomecr-2.jpg" alt="Pack Clash Royale" width="600" height="450" loading="lazy"></a>
+  <div class="body">
+    <h3>Pack Clash Royale</h3><p class="desc">Pack de plusieurs imprimés A4</p>
+    <div class="foot"><span class="price">20 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/JD3WFE9JRKDSY" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card pack" data-r="pack-imprimes-format-a4">
+  <a class="pics n2" href="https://www.paypal.com/instantcommerce/checkout/G94VSAGKFJT3Q" target="_blank" rel="noopener noreferrer" aria-label="Acheter : Pack Brawl Stars"><img src="images/brawlstarsnoel-3.jpg" alt="Pack Brawl Stars" width="600" height="450" loading="lazy"><img src="images/kirbybs-2-1024x842.jpg" alt="Pack Brawl Stars" width="768" height="632" loading="lazy"></a>
+  <div class="body">
+    <h3>Pack Brawl Stars</h3><p class="desc">Pack de plusieurs imprimés A4</p>
+    <div class="foot"><span class="price">15 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/G94VSAGKFJT3Q" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="imprimes-format-a5">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/P4EAKATMXT3DQ" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 3 imprimés aléatoires, Brawl Stars"><img src="images/brawlers-1024x768.jpg" alt="3 imprimés aléatoires, Brawl Stars" width="768" height="576" loading="lazy"></a>
+  <div class="body">
+    <h3>3 imprimés aléatoires, Brawl Stars</h3>
+    <div class="foot"><span class="price">12 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/P4EAKATMXT3DQ" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="imprimes-format-a5">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/44SU3P7DPAR6Q" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 3 imprimés au choix, Brawl Stars"><img src="images/brawlers-1-1024x768.jpg" alt="3 imprimés au choix, Brawl Stars" width="768" height="576" loading="lazy"></a>
+  <div class="body">
+    <h3>3 imprimés au choix, Brawl Stars</h3><p class="desc">Écris-moi à <a href="mailto:elodrawyt@gmail.com">elodrawyt@gmail.com</a> après paiement pour m’indiquer les imprimés choisis.</p>
+    <div class="foot"><span class="price">15 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/44SU3P7DPAR6Q" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+<article class="card" data-r="imprimes-format-a5">
+  <a class="pics n1" href="https://www.paypal.com/instantcommerce/checkout/E4YRPM7GWQ6SJ" target="_blank" rel="noopener noreferrer" aria-label="Acheter : 1 imprimé aléatoire, Brawl Stars"><img src="images/brawlers-2-1024x768.jpg" alt="1 imprimé aléatoire, Brawl Stars" width="768" height="576" loading="lazy"></a>
+  <div class="body">
+    <h3>1 imprimé aléatoire, Brawl Stars</h3>
+    <div class="foot"><span class="price">5 €</span>
+    <a class="btn sm" href="https://www.paypal.com/instantcommerce/checkout/E4YRPM7GWQ6SJ" target="_blank" rel="noopener noreferrer">Acheter avec PayPal</a></div>
+  </div>
+</article>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Elodie Parisot · Boutique ELODRAW</span><a href="../index.html">← Retour au portfolio</a></div></footer>
+<script>
+const btns=[...document.querySelectorAll('.filtre')],cards=[...document.querySelectorAll('.card')];
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+const r=b.dataset.r;cards.forEach(c=>c.hidden=!(r==='all'||c.dataset.r===r));});
+</script>
+</body></html>
